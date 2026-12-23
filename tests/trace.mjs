@@ -1,5 +1,5 @@
 // Read archived material only as data. No shell, network or module loading from the archive.
-import { readFileSync, writeFileSync, lstatSync } from 'node:fs'
+import { existsSync, realpathSync, readFileSync, writeFileSync, lstatSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { strict as assert } from 'node:assert'
 import { fileURLToPath } from 'node:url'
@@ -238,7 +238,11 @@ export function trace(emit) {
   }
   return { stats, index: index.join('\n') }
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  existsSync(process.argv[1]) &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+) {
   const lines = process.argv.includes('--lines')
   const result = trace(lines ? (row) => process.stdout.write(row.join('\t') + '\n') : undefined)
   if (process.argv.includes('--index')) {

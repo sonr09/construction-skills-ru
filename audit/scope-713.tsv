@@ -1,0 +1,714 @@
+section	row	range	terms
+accessibility-universal-design	229	225-232	Ø 150
+bim-management	399	397-408	LP1
+bim-management	400	397-408	LP2
+bim-management	401	397-408	LP3
+bim-management	402	397-408	LP4
+bim-management	403	397-408	LP5
+bim-management	404	397-408	LP6
+bim-management	405	397-408	LP5
+bim-management	406	397-408	LP8
+bim-management	407	397-408	LP9
+bim-management	438	435-451	LP3
+bim-management	439	435-451	LP3
+bim-management	440	435-451	LP2
+bim-management	441	435-451	LP6
+bim-management	442	435-451	LP2
+bim-management	443	435-451	LP5
+bim-management	444	435-451	LP6
+bim-management	447	435-451	LP8
+bim-management	451	435-451	LP4
+bim-management	599	597-602	IfcWall IfcBeam IfcBuildingElementProxy
+bim-management	600	597-602	IfcRelAggregates IfcRelContainedInSpatialStructure IfcRelVoidsElement IfcRelFillsElement IfcRelSpaceBoundary
+bim-management	602	597-602	IfcPropertySet IfcElementQuantity
+bim-management	608	606-610	IFC2 TC1
+bim-management	609	606-610	IFC4 ADD2 TC1
+bim-management	610	606-610	IFC4.3 ADD2 IFC4
+bim-management	637	637-668	IFC4.3
+bim-management	639	637-668	IfcWall IfcWallStandardCase IFC4.3
+bim-management	640	637-668	IfcSlab
+bim-management	641	637-668	IfcBeam
+bim-management	642	637-668	IfcColumn
+bim-management	643	637-668	IfcMember IfcBeam
+bim-management	644	637-668	IfcPlate
+bim-management	645	637-668	IfcFooting
+bim-management	646	637-668	IfcPile
+bim-management	647	637-668	IfcRoof
+bim-management	648	637-668	IfcStair IfcStairFlight IfcSlab
+bim-management	649	637-668	IfcStairFlight
+bim-management	650	637-668	IfcRamp IfcRampFlight
+bim-management	651	637-668	IfcRailing
+bim-management	652	637-668	IfcCovering IfcSlab
+bim-management	653	637-668	IfcCurtainWall IfcMember IfcPlate
+bim-management	654	637-668	IfcWindow IfcOpeningElement IfcRelFillsElement
+bim-management	655	637-668	IfcDoor
+bim-management	656	637-668	IfcOpeningElement IfcRelVoidsElement
+bim-management	657	637-668	IfcReinforcingBar IfcReinforcingMesh
+bim-management	658	637-668	IfcChimney
+bim-management	659	637-668	IfcShadingDevice
+bim-management	660	637-668	IfcFurniture
+bim-management	661	637-668	IfcElementAssembly
+bim-management	662	637-668	IfcBuildingElementProxy
+bim-management	663	637-668	IfcSite
+bim-management	664	637-668	IfcBuilding IFC4.3 IfcFacility
+bim-management	665	637-668	IfcBuildingStorey
+bim-management	666	637-668	IfcSpace
+bim-management	667	637-668	IfcZone IfcSpatialZone
+bim-management	668	637-668	IfcRelSpaceBoundary IfcRelSpaceBoundary1stLevel
+bim-management	687	685-710	IfcWall
+bim-management	688	685-710	IfcSlab
+bim-management	689	685-710	IfcBeam
+bim-management	690	685-710	IfcMember
+bim-management	691	685-710	IfcColumn
+bim-management	692	685-710	IfcPlate
+bim-management	693	685-710	IfcCovering
+bim-management	694	685-710	IfcRoof
+bim-management	695	685-710	IfcCurtainWall
+bim-management	696	685-710	IfcWindow
+bim-management	697	685-710	IfcDoor
+bim-management	698	685-710	IfcStair
+bim-management	699	685-710	IfcStairFlight
+bim-management	700	685-710	IfcRailing
+bim-management	701	685-710	IfcFooting IfcPile
+bim-management	702	685-710	IfcSpace
+bim-management	703	685-710	IfcSpace IfcZone IfcSpatialZone
+bim-management	704	685-710	IfcBuildingStorey
+bim-management	705	685-710	IfcBuilding
+bim-management	706	685-710	IfcSite
+bim-management	707	685-710	IfcBeam IfcColumn IfcSlab IfcWall IfcFooting IfcPile IfcMember IfcPlate IfcStair
+bim-management	708	685-710	IfcElement
+bim-management	709	685-710	IfcElement
+bim-management	710	685-710	IfcElement
+bim-management	759	759-767	IFC2 TC1 IFC4 ADD2 IFC4.3
+bim-management	761	759-767	IfcBuildingElement IfcBuiltElement
+bim-management	762	759-767	IfcBuilding IfcFacility
+bim-management	763	759-767	IfcRelSpaceBoundary2ndLevel IFC2
+bim-management	764	759-767	IfcSpatialZone
+bim-management	765	759-767	IfcWallStandardCase IfcSlabStandardCase IfcDoorStandardCase IfcWindowStandardCase IfcBeamStandardCase IfcColumnStandardCase IfcMemberStandardCase IfcPlateStandardCase IfcOpeningStandardCase
+bim-management	766	759-767	IfcElectricDistributionPoint
+bim-management	783	781-786	IFC4.3 IFC4
+bim-management	785	781-786	IFC4
+bim-management	794	792-800	IFC4 IfcWall
+bim-management	795	792-800	IFC4
+bim-management	796	792-800	IFC4 ADD2 IFC2 TC1
+bim-management	797	792-800	IFC2 IFC4 ADD2 TC1
+bim-management	798	792-800	IFC4
+bim-management	799	792-800	IfcWall
+bim-management	800	792-800	IfcWall
+bim-management	1541	1528-1560	IfcWall
+bim-management	1543	1528-1560	IfcWall IfcWallType
+bim-management	1544	1528-1560	IFC4.3 ADD2
+building-acoustics	120	110-123	Δ
+building-acoustics	315	315-322	Δ
+building-acoustics	350	348-350	Δ
+building-acoustics	375	373-381	CW75
+building-acoustics	376	373-381	CW75
+building-acoustics	377	373-381	CW100
+building-acoustics	378	373-381	CW75
+building-acoustics	379	373-381	CW100
+building-acoustics	380	373-381	CW50
+building-acoustics	381	373-381	CW100
+building-acoustics	427	425-428	Δ
+building-acoustics	726	722-731	GK12
+building-acoustics	927	927-942	α
+building-acoustics	934	927-942	ρ
+building-acoustics	941	927-942	Δ
+building-materials	127	125-130	CO2
+building-materials	280	278-286	SO4 α β
+building-materials	281	278-286	SO4 α
+building-materials	282	278-286	SO4 β
+building-materials	283	278-286	SO4
+building-materials	284	278-286	SO4
+building-materials	286	278-286	SO3
+building-materials	352	348-352	XF2 XF4
+building-materials	375	370-378	NO3
+building-materials	542	539-547	XC1 CO2 CO3
+building-materials	543	539-547	XD1
+building-materials	544	539-547	XS1
+building-materials	545	539-547	XF1
+building-materials	546	539-547	XA1
+building-materials	547	539-547	XM1
+building-materials	555	552-574	XC1
+building-materials	556	552-574	XC2
+building-materials	557	552-574	XC3
+building-materials	558	552-574	XC4
+building-materials	559	552-574	XD1
+building-materials	560	552-574	XD2
+building-materials	561	552-574	XD3
+building-materials	562	552-574	XS1
+building-materials	563	552-574	XS2
+building-materials	564	552-574	XS3
+building-materials	565	552-574	XF1
+building-materials	566	552-574	XF2
+building-materials	567	552-574	XF3
+building-materials	568	552-574	XF4
+building-materials	569	552-574	XA1
+building-materials	570	552-574	XA2
+building-materials	571	552-574	XA3
+building-materials	572	552-574	XM1
+building-materials	573	552-574	XM2
+building-materials	574	552-574	XM3
+building-materials	613	613-622	Δ
+building-materials	616	613-622	XC1
+building-materials	617	613-622	XC2
+building-materials	618	613-622	XC3
+building-materials	619	613-622	XC4
+building-materials	620	613-622	XD1 XS1
+building-materials	665	663-669	EC6
+building-materials	792	792-797	ε
+building-materials	795	792-797	φ
+building-materials	796	792-797	φ
+building-materials	806	806-812	φ
+building-materials	812	806-812	φ
+building-materials	863	851-864	ρ
+building-materials	864	851-864	γ
+building-materials	876	876-885	GL24 GL28 GL32 GL36
+building-materials	885	876-885	ρ
+building-materials	1304	1299-1315	XF2
+building-materials	1308	1299-1315	GK0 GK2
+building-physics-thermal-moisture	92	89-94	λ μ
+building-physics-thermal-moisture	94	89-94	Ψ
+building-physics-thermal-moisture	162	162-213	μ
+building-physics-thermal-moisture	177	162-213	LM21
+building-physics-thermal-moisture	310	310-318	Λ
+building-physics-thermal-moisture	341	332-341	Δ
+building-physics-thermal-moisture	368	363-378	ε
+building-physics-thermal-moisture	503	503-518	Ψ
+building-physics-thermal-moisture	542	539-545	ε
+building-physics-thermal-moisture	543	539-545	ε
+building-physics-thermal-moisture	544	539-545	ε
+building-physics-thermal-moisture	545	539-545	ε
+building-planning-spatial	905	898-905	Ø1.6
+building-planning-spatial	940	940-946	φ
+building-planning-spatial	1447	1428-1458	φ
+building-planning-spatial	1533	1520-1540	φ
+building-planning-spatial	1539	1520-1540	Σ
+building-regulations-permits	311	307-312	GK1
+building-regulations-permits	312	307-312	GK1
+building-regulations-permits	1144	1140-1151	GK1
+building-regulations-permits	1148	1140-1151	γ
+building-services-tga	145	143-171	θ
+building-services-tga	147	143-171	λ
+building-services-tga	156	143-171	CO2 Δ
+building-services-tga	158	143-171	Σ
+building-services-tga	191	188-196	DN50 DN150 DN100
+building-services-tga	271	269-272	DN20 Ø100
+building-services-tga	272	269-272	DN100 Ø140
+building-services-tga	293	291-296	DN100
+building-services-tga	302	300-310	DN100
+building-services-tga	437	437-441	θ
+building-services-tga	440	437-441	Φ
+building-services-tga	713	707-715	DN90
+building-services-tga	714	707-715	DN250 DN200
+building-services-tga	845	838-846	DN80
+building-services-tga	1094	1092-1100	DN100
+building-services-tga	1096	1092-1100	DN100 DN50
+building-services-tga	1097	1092-1100	DN100
+building-services-tga	1098	1092-1100	DN20 DN40
+building-services-tga	1227	1225-1232	DN20
+building-services-tga	1228	1225-1232	DN25
+building-services-tga	1229	1225-1232	DN40 DN100
+building-services-tga	1230	1225-1232	DN125
+building-services-tga	1456	1454-1477	DN100
+building-typology	66	58-71	α
+building-typology	272	272-280	α
+building-typology	367	364-370	α
+building-typology	368	364-370	α
+building-typology	494	494-500	α
+building-typology	701	694-702	α
+building-typology	702	694-702	GK4
+concrete-detailing	98	96-101	EC2
+concrete-detailing	136	136-140	φ ε
+concrete-detailing	138	136-140	EC2
+concrete-detailing	183	183-187	φ
+concrete-detailing	193	193-200	φ
+concrete-detailing	228	225-243	XC1
+concrete-detailing	229	225-243	XC2
+concrete-detailing	230	225-243	XC3
+concrete-detailing	231	225-243	XC4
+concrete-detailing	232	225-243	XD1
+concrete-detailing	233	225-243	XD2
+concrete-detailing	234	225-243	XD3
+concrete-detailing	235	225-243	XS1
+concrete-detailing	236	225-243	XS2
+concrete-detailing	237	225-243	XS3
+concrete-detailing	238	225-243	XF1
+concrete-detailing	239	225-243	XF2
+concrete-detailing	240	225-243	XF3
+concrete-detailing	241	225-243	XF4
+concrete-detailing	242	225-243	XA1 XA3
+concrete-detailing	243	225-243	XM1 XM3
+concrete-detailing	262	262-273	Δ
+concrete-detailing	264	262-273	XC1
+concrete-detailing	265	262-273	XC1
+concrete-detailing	266	262-273	XC2
+concrete-detailing	267	262-273	XC3
+concrete-detailing	268	262-273	XC4
+concrete-detailing	269	262-273	XD1 XD2 XD3
+concrete-detailing	270	262-273	XS1 XS2 XS3
+concrete-detailing	271	262-273	XM1
+concrete-detailing	272	262-273	XM2
+concrete-detailing	273	262-273	XM3
+concrete-detailing	295	293-301	XC1
+concrete-detailing	296	293-301	XC3 XC4 XF1
+concrete-detailing	297	293-301	XC1
+concrete-detailing	298	293-301	XC2
+concrete-detailing	299	293-301	XC2
+concrete-detailing	300	293-301	XC4 XF3 XF2
+concrete-detailing	301	293-301	XC2
+concrete-detailing	371	371-379	φ
+concrete-detailing	397	394-401	φ
+concrete-detailing	398	394-401	φ
+concrete-detailing	399	394-401	φ
+concrete-detailing	401	394-401	φ
+concrete-detailing	453	453-456	φ
+concrete-detailing	545	545-548	σ
+concrete-detailing	559	557-563	XC1
+concrete-detailing	560	557-563	XC2 XC4
+concrete-detailing	561	557-563	XD1 XS1
+concrete-detailing	563	557-563	XC1
+concrete-detailing	598	596-607	θ
+concrete-detailing	599	596-607	EC2
+concrete-detailing	600	596-607	ρ
+concrete-detailing	601	596-607	ρ α EC2
+concrete-detailing	602	596-607	φ
+concrete-detailing	603	596-607	EC2
+concrete-detailing	606	596-607	φ
+concrete-detailing	607	596-607	φ
+concrete-detailing	650	646-656	EC2
+concrete-detailing	653	646-656	EC2
+concrete-detailing	655	646-656	φ EC2
+concrete-detailing	666	664-672	φ
+concrete-detailing	667	664-672	φ EC2
+concrete-detailing	672	664-672	EC2
+concrete-detailing	686	680-693	φ
+concrete-detailing	687	680-693	φ
+concrete-detailing	688	680-693	φ
+concrete-detailing	689	680-693	φ
+concrete-detailing	690	680-693	φ
+concrete-detailing	691	680-693	EC2
+concrete-detailing	700	697-705	EC2
+concrete-detailing	705	697-705	φ
+concrete-detailing	762	755-763	Δ
+concrete-detailing	875	875-880	RH50 RH80
+concrete-detailing	1248	1246-1272	ν γ
+concrete-detailing	1249	1246-1272	η γ EC2
+concrete-detailing	1250	1246-1272	φ
+concrete-detailing	1251	1246-1272	EC2
+concrete-detailing	1252	1246-1272	α φ EC2
+concrete-detailing	1254	1246-1272	φ EC2
+concrete-detailing	1255	1246-1272	ρ EC2
+concrete-detailing	1256	1246-1272	σ γ EC2
+concrete-detailing	1257	1246-1272	EC2
+concrete-detailing	1259	1246-1272	EC2
+concrete-detailing	1262	1246-1272	σ
+concrete-detailing	1265	1246-1272	EC2
+concrete-detailing	1267	1246-1272	IfcReinforcementDefinitionProperties
+construction-bim	421	421-433	IfcType
+construction-bim	1048	1048-1051	Δ
+construction-bim	1050	1048-1051	σ
+construction-bim	1051	1048-1051	δ
+construction-bim	1057	1057-1064	δ
+construction-bim	1077	1077-1083	ν ρ
+construction-bim	1091	1089-1094	σ
+construction-bim	1448	1445-1452	IfcType
+construction-bim	1477	1463-1499	IfcType
+construction-bim	1479	1463-1499	Ø8
+construction-bim	1627	1625-1634	σ
+construction-detailing	97	91-100	Ψ
+construction-detailing	161	158-164	Ψ
+construction-detailing	976	960-1000	Ø 60
+construction-detailing	977	960-1000	α
+construction-detailing	979	960-1000	λ
+construction-detailing	980	960-1000	λ
+construction-detailing	981	960-1000	Ø 6.3 λ
+construction-detailing	982	960-1000	Ψ
+construction-detailing	983	960-1000	Ψ
+construction-detailing	988	960-1000	DN300
+construction-detailing	997	960-1000	θ
+construction-detailing	1158	1152-1159	Σ Ψ
+construction-scheduling-site	229	229-236	Ø 10
+construction-scheduling-site	360	354-365	XC2 XF1
+construction-scheduling-site	899	896-901	β
+construction-scheduling-site	928	921-928	Ø 0.8
+construction-scheduling-site	963	959-967	FL1 FL2 SWD1 SWD2
+construction-scheduling-site	1212	1196-1213	Δ
+construction-scheduling-site	1228	1223-1237	γ
+construction-skills-router	87	77-111	EC6
+construction-skills-router	88	77-111	EC5 EC3
+construction-skills-router	90	77-111	EC8
+construction-skills-router	100	77-111	Δ
+construction-skills-router	108	77-111	IFC2 IFC4 IFC4.3
+construction-skills-router	110	77-111	IfcOpenShell
+cost-management-ru	656	650-659	γ
+cost-management-ru	659	650-659	XC2
+cost-management-ru	1048	1044-1056	XC2
+electrical-installations	163	157-178	Δ φ κ
+electrical-installations	175	157-178	Ω
+electrical-installations	178	157-178	IFC4.3
+electrical-installations	291	287-292	Δ Ω
+electrical-installations	479	477-483	Ω
+electrical-installations	480	477-483	Ω
+electrical-installations	481	477-483	Ω
+electrical-installations	482	477-483	Ω
+electrical-installations	483	477-483	Ω
+electrical-installations	934	932-967	IfcElectricDistributionBoard IfcDistributionBoard
+electrical-installations	935	932-967	IfcFlowMeter
+electrical-installations	936	932-967	IfcSwitchingDevice
+electrical-installations	937	932-967	IfcProtectiveDevice
+electrical-installations	938	932-967	IfcProtectiveDevice
+electrical-installations	939	932-967	IfcProtectiveDevice
+electrical-installations	940	932-967	IfcProtectiveDevice IfcProtectiveDeviceTrippingUnit
+electrical-installations	941	932-967	IfcProtectiveDevice
+electrical-installations	942	932-967	IfcSwitchingDevice
+electrical-installations	943	932-967	IfcSwitchingDevice
+electrical-installations	944	932-967	IfcSwitchingDevice
+electrical-installations	945	932-967	IfcSwitchingDevice
+electrical-installations	946	932-967	IfcSwitchingDevice
+electrical-installations	947	932-967	IfcSwitchingDevice
+electrical-installations	948	932-967	IfcOutlet IfcOutletTypeEnum
+electrical-installations	949	932-967	IfcOutlet IfcJunctionBox
+electrical-installations	950	932-967	IfcDistributionChamberElement
+electrical-installations	951	932-967	IfcCableCarrierSegment IfcCableCarrierFitting
+electrical-installations	952	932-967	IfcCableSegment
+electrical-installations	953	932-967	IfcLightFixture IFC4 IfcLuminaire IFC4.4 IfcLamp
+electrical-installations	954	932-967	IfcSensor
+electrical-installations	955	932-967	IfcActuator
+electrical-installations	956	932-967	IfcController IfcUnitaryControlElement
+electrical-installations	957	932-967	IfcElectricTimeControl
+electrical-installations	958	932-967	IfcElectricAppliance
+electrical-installations	959	932-967	IfcSolarDevice
+electrical-installations	960	932-967	IfcElectricGenerator IfcSolarDevice
+electrical-installations	961	932-967	IfcElectricFlowStorageDevice
+electrical-installations	962	932-967	IfcElectricGenerator
+electrical-installations	963	932-967	IfcTransformer
+electrical-installations	964	932-967	IfcElectricDistributionBoard IfcOutlet
+electrical-installations	965	932-967	IfcCableSegment
+electrical-installations	966	932-967	IfcElectricDistributionBoard IfcCableFitting
+electrical-installations	967	932-967	IfcCableSegment IfcReinforcingElement
+existing-structures-retrofit	355	355-360	γ
+existing-structures-retrofit	507	507-512	κ β μ
+existing-structures-retrofit	904	896-908	ε
+fire-protection-building	66	63-70	μ
+fire-protection-building	67	63-70	λ ρ
+fire-protection-building	152	150-155	GK1 GK3
+fire-protection-building	153	150-155	GK4
+fire-protection-building	154	150-155	GK5
+fire-protection-building	180	178-184	GK1
+fire-protection-building	181	178-184	GK2
+fire-protection-building	182	178-184	GK3
+fire-protection-building	183	178-184	GK4
+fire-protection-building	184	178-184	GK5
+fire-protection-building	204	202-207	GK3
+fire-protection-building	206	202-207	GK1 GK2 GK4 GK5
+fire-protection-building	207	202-207	GK1
+fire-protection-building	243	241-247	GK1
+fire-protection-building	246	241-247	GK1
+fire-protection-building	247	241-247	GK5 GK4 GK3
+fire-protection-building	331	331-336	GK1 GK2 GK3 GK4 GK5
+fire-protection-building	340	340-345	GK1 GK2 GK3 GK4 GK5
+fire-protection-building	357	354-361	GK4 GK3
+fire-protection-building	358	354-361	GK3 GK4 GK5
+fire-protection-building	359	354-361	GK3 GK4 GK5
+fire-protection-building	360	354-361	GK3
+fire-protection-building	374	370-377	μ
+fire-protection-building	377	370-377	ρ
+fire-protection-building	404	402-413	REI90
+fire-protection-building	421	419-423	WG1
+fire-protection-building	464	462-472	Δ
+fire-protection-building	465	462-472	Δ THR600
+fire-protection-building	544	544-550	β
+fire-protection-building	546	544-550	ρ
+fire-protection-building	547	544-550	ρ
+fire-protection-building	548	544-550	ρ
+fire-protection-building	549	544-550	ρ
+fire-protection-building	550	544-550	ρ
+fire-protection-building	781	778-789	DN50 DN80
+fire-protection-building	865	863-877	GK1
+fire-protection-building	866	863-877	GK2
+fire-protection-building	867	863-877	GK2
+fire-protection-building	868	863-877	GK3 GK5
+fire-protection-building	869	863-877	GK4
+fire-protection-building	870	863-877	GK5
+fire-protection-building	998	994-1007	THR600 THR500
+fire-protection-building	999	994-1007	Δ θ
+fire-protection-building	1001	994-1007	EC2
+fire-protection-building	1004	994-1007	λ
+geotechnics-foundations	111	109-113	GK1
+geotechnics-foundations	112	109-113	GK2
+geotechnics-foundations	113	109-113	GK3
+geotechnics-foundations	241	241-250	γ φ
+geotechnics-foundations	369	362-369	σ
+geotechnics-foundations	540	538-546	σ
+geotechnics-foundations	542	538-546	σ
+geotechnics-foundations	545	538-546	Δ
+geotechnics-foundations	595	592-598	Ø 30
+geotechnics-foundations	596	592-598	Ø 15
+geotechnics-foundations	597	592-598	τ
+geotechnics-foundations	717	711-717	σ
+geotechnics-foundations	786	783-787	β
+geotechnics-foundations	808	801-809	GK3
+geotechnics-foundations	859	855-864	Δ
+geotechnics-foundations	861	855-864	XC2 XC1 σ
+geotechnics-foundations	862	855-864	μ Δ
+geotechnics-foundations	863	855-864	δ α Δ ε
+geotechnics-foundations	864	855-864	ξ α ρ
+geotechnics-foundations	940	935-942	GK2
+geotechnics-foundations	1159	1157-1165	IfcType IfcFooting
+geotechnics-foundations	1160	1157-1165	IfcSlab IfcFooting
+geotechnics-foundations	1161	1157-1165	IfcPile IfcFooting
+geotechnics-foundations	1162	1157-1165	IfcWall IfcFooting
+geotechnics-foundations	1163	1157-1165	IfcWall
+geotechnics-foundations	1164	1157-1165	IfcBuildingElementProxy
+geotechnics-foundations	1220	1198-1221	ψ
+ifc-bim-authoring	629	617-634	IfcMapConversion
+ifc-model-validation	74	71-77	SPS001 PJS003 IFC102 PSE001
+ifc-model-validation	75	71-77	GEM051 BLT003
+ifc-model-validation	185	183-198	PJS001 PJS003
+ifc-model-validation	186	183-198	SPS001 SPS002 SPS003 SPS004 SPS005 SPS007 SPS008
+ifc-model-validation	187	183-198	GEM051 GEM052 GEM003 GEM004 GEM001 GEM002 GEM111 GEM113
+ifc-model-validation	188	183-198	BLT001 BLT002 BLT003
+ifc-model-validation	189	183-198	OJT001
+ifc-model-validation	190	183-198	PSE001 PSE002
+ifc-model-validation	191	183-198	QTY000 QTY001
+ifc-model-validation	193	183-198	IfcDerivedProfileDef
+ifc-model-validation	196	183-198	IFC101 IFC102 IFC105 IFC106 IFC430 IFC431
+ifc-model-validation	204	202-215	PJS003
+ifc-model-validation	205	202-215	SPS001 IfcSite IfcBuilding IfcProject
+ifc-model-validation	206	202-215	SPS002 IfcSpatialElement IfcBuilding IfcProject IfcSite IfcBuildingStorey IfcSpace
+ifc-model-validation	207	202-215	SPS004
+ifc-model-validation	208	202-215	OJT001 IfcTypeObject
+ifc-model-validation	209	202-215	GEM051 GEM052 IfcGeometricRepresentationContext
+ifc-model-validation	210	202-215	GEM003 GEM004
+ifc-model-validation	211	202-215	BRP003 BRP001 SWE001 TAS001
+ifc-model-validation	212	202-215	IFC102 IfcWallStandardCase IfcSlabStandardCase IfcDoorStandardCase IfcWindowStandardCase IfcBeamStandardCase IfcColumnStandardCase IfcMemberStandardCase IfcPlateStandardCase IfcOpeningStandardCase IfcWallElementedCase IfcSlabElementedCase IfcProxy IfcDoorStyle IfcWindowStyle IfcDoorLiningProperties IfcWindowLiningProperties IfcDoorPanelProperties IfcWindowPanelProperties IfcPostalAddress IfcTextLiteral IfcMaterialList IfcFaceBasedSurfaceModel IfcBuildingSystem IfcTrapeziumProfileDef IfcWall IfcSpace
+ifc-model-validation	213	202-215	PSE001 PSE002
+ifc-model-validation	214	202-215	BLT003 IfcStair IfcStairFlight IfcSlab IfcRailing
+ifc-model-validation	215	202-215	QTY000 QTY001
+ifc-model-validation	446	437-447	IfcComplexProperty IfcPropertyReferenceValue
+ifc-model-validation	546	543-558	SPS001 SPS002
+ifc-model-validation	685	681-691	PJS003
+ifc-model-validation	688	681-691	PSE001
+ifc-model-validation	689	681-691	BRP003 SWE001
+ifc-model-validation	810	804-811	IfcOpenShell
+masonry-construction	97	95-103	EC8
+masonry-construction	128	117-131	EC6
+masonry-construction	340	338-347	LM21 LM36
+masonry-construction	345	338-347	LM21 LM36
+masonry-construction	374	374-382	Φ ε
+masonry-construction	867	865-874	Ø 4
+masonry-construction	1030	1028-1041	μ
+masonry-construction	1031	1028-1041	μ
+masonry-construction	1032	1028-1041	LM21 LM36 μ
+masonry-construction	1034	1028-1041	μ
+masonry-construction	1035	1028-1041	μ
+masonry-construction	1036	1028-1041	LM21 LM36 μ
+masonry-construction	1039	1028-1041	μ
+masonry-construction	1040	1028-1041	μ
+masonry-construction	1041	1028-1041	μ
+masonry-construction	1072	1062-1075	LM21
+masonry-construction	1073	1062-1075	PB2
+masonry-construction	1074	1062-1075	PB2
+masonry-construction	1091	1091-1096	EI30 EI60 EI90 EI120 EI180 EI240
+masonry-construction	1340	1317-1342	EC6
+masonry-construction	1342	1317-1342	EC6
+openings-windows-doors	111	107-127	Ø10
+openings-windows-doors	273	271-278	Ø8 Ø6
+openings-windows-doors	274	271-278	Ø10 Ø8 Ø6
+openings-windows-doors	275	271-278	Ø12 Ø10 Ø8
+openings-windows-doors	276	271-278	Ø12 Ø8
+openings-windows-doors	277	271-278	Ø16 Ø12 Ø8
+openings-windows-doors	490	488-494	EC2
+openings-windows-doors	593	593-600	τ
+openings-windows-doors	627	627-632	Ψ
+openings-windows-doors	736	736-739	Δ
+openings-windows-doors	1112	1107-1115	ψ τ
+openings-windows-doors	1113	1107-1115	RC2 RC3
+openings-windows-doors	1115	1107-1115	IfcGUID IfcType
+roofing-waterproofing	444	437-447	λ
+roofing-waterproofing	570	570-583	ψ
+roofing-waterproofing	876	876-880	Δ
+roofing-waterproofing	1062	1052-1067	λ
+roofing-waterproofing	1111	1088-1119	μ
+roofing-waterproofing	1131	1129-1142	IfcSlab
+roofing-waterproofing	1134	1129-1142	IfcCovering IfcPlate
+roofing-waterproofing	1170	1164-1179	μ λ
+seismic-design	149	146-153	γ EC8
+seismic-design	152	146-153	EC8
+seismic-design	153	146-153	λ EC8
+seismic-design	671	665-677	Ø12 Ø16
+seismic-design	672	665-677	Ø6
+seismic-design	688	683-693	Ø12 Ø6
+seismic-design	708	699-710	Ø6
+seismic-design	718	716-724	Σ
+seismic-design	953	950-961	μ
+seismic-design	1041	1039-1049	Ø12
+seismic-design	1328	1325-1359	γ
+seismic-design	1330	1325-1359	λ
+seismic-design	1340	1325-1359	γ
+seismic-design	1341	1325-1359	Σ γ
+seismic-design	1345	1325-1359	σ
+seismic-design	1346	1325-1359	Σ
+seismic-design	1347	1325-1359	Ø12
+seismic-design	1348	1325-1359	Ø12
+seismic-design	1349	1325-1359	Σ
+seismic-design	1355	1325-1359	EC2
+seismic-design	1358	1325-1359	EC2 α γ
+simple-first-building	78	76-88	KG300 α
+simple-first-building	80	76-88	KG300 EC2 EC5 EC6
+stairs-vertical-circulation	199	195-199	α
+stairs-vertical-circulation	351	351-356	θ
+stairs-vertical-circulation	407	400-408	Ø 2000 Ø 2.1
+stairs-vertical-circulation	464	462-472	Ø 2000 Ø 150
+stairs-vertical-circulation	468	462-472	θ
+stairs-vertical-circulation	470	462-472	θ
+stairs-vertical-circulation	568	560-571	Ø 10
+stairs-vertical-circulation	569	560-571	ρ
+stairs-vertical-circulation	608	606-613	XC3
+stairs-vertical-circulation	609	606-613	Δ
+stairs-vertical-circulation	681	678-691	GK1
+stairs-vertical-circulation	682	678-691	GK1
+stairs-vertical-circulation	685	678-691	GK5 GK4 GK3
+stairs-vertical-circulation	686	678-691	GK5 GK4 GK3
+stairs-vertical-circulation	687	678-691	GK5
+stairs-vertical-circulation	690	678-691	GK5 GK4 GK3
+stairs-vertical-circulation	976	974-983	XC1
+stairs-vertical-circulation	977	974-983	Ø 10 Ø 8
+stairs-vertical-circulation	978	974-983	φ
+stairs-vertical-circulation	980	974-983	Ø 10
+structural-analysis	47	43-51	EC6
+structural-analysis	48	43-51	EC5 EC3
+structural-analysis	49	43-51	EC7
+structural-analysis	50	43-51	EC8
+structural-analysis	119	103-126	GL24 GL28 GL32
+structural-analysis	125	103-126	μ
+structural-analysis	279	277-282	WZ1
+structural-analysis	280	277-282	WZ2
+structural-analysis	281	277-282	WZ3
+structural-analysis	282	277-282	WZ4
+structural-analysis	387	387-392	γ
+structural-analysis	401	401-414	ψ
+structural-analysis	787	784-788	γ
+structural-analysis	1193	1191-1219	α γ
+structural-analysis	1196	1191-1219	XC1 XC2 XC4 Δ
+structural-analysis	1197	1191-1219	XC1 XC2
+structural-analysis	1198	1191-1219	ρ
+structural-analysis	1199	1191-1219	ρ EC2
+structural-analysis	1200	1191-1219	β
+structural-analysis	1201	1191-1219	κ
+structural-analysis	1202	1191-1219	λ ε φ
+structural-analysis	1204	1191-1219	δ
+structural-analysis	1206	1191-1219	ρ₀
+structural-analysis	1208	1191-1219	σ
+structural-analysis	1209	1191-1219	φ γ δ
+structural-analysis	1210	1191-1219	γ
+structural-analysis	1211	1191-1219	γ
+structural-analysis	1212	1191-1219	χ α Φ λ
+structural-analysis	1213	1191-1219	ψ
+structural-analysis	1214	1191-1219	γ
+structural-analysis	1215	1191-1219	μ α γ
+structural-analysis	1216	1191-1219	WZ1
+structural-analysis	1218	1191-1219	α
+structural-systems	274	272-282	EC6
+structural-systems	294	294-301	EC8
+structural-systems	297	294-301	Ø12 Ø8 EC8
+structural-systems	300	294-301	EC8
+structural-systems	686	686-702	γ
+structural-systems	784	782-789	α γ
+structural-systems	787	782-789	NKL1
+structural-systems	789	782-789	α
+structural-systems	1194	1190-1195	EC8
+structural-systems	1403	1383-1403	μ
+structural-systems	1417	1412-1429	IfcColumn
+structural-systems	1418	1412-1429	IfcBeam
+structural-systems	1480	1476-1485	EC6
+sustainable-construction	331	331-350	λ ρ
+sustainable-construction	650	645-652	EH55 EH40
+timber-building-renovation	254	251-259	ω
+timber-building-renovation	410	407-423	Ø5
+timber-building-renovation	415	407-423	Ø15 Ø35
+timber-building-renovation	416	407-423	σ
+timber-steel-design	68	65-73	λ μ
+timber-steel-design	69	65-73	GK1 GK5
+timber-steel-design	140	129-142	GK0 GK5
+timber-steel-design	269	269-275	ρ
+timber-steel-design	287	287-292	ρ
+timber-steel-design	289	287-292	LS10
+timber-steel-design	290	287-292	LS10
+timber-steel-design	291	287-292	LS13
+timber-steel-design	301	301-310	ρ
+timber-steel-design	303	301-310	GL24
+timber-steel-design	304	301-310	GL28
+timber-steel-design	305	301-310	GL30
+timber-steel-design	306	301-310	GL32
+timber-steel-design	307	301-310	GL24
+timber-steel-design	308	301-310	GL28
+timber-steel-design	309	301-310	GL30
+timber-steel-design	310	301-310	GL32
+timber-steel-design	358	358-364	CL1 CL2 CL3
+timber-steel-design	381	381-398	CL1 CL2 CL3
+timber-steel-design	385	381-398	NKL1
+timber-steel-design	388	381-398	NKL1
+timber-steel-design	390	381-398	NKL1
+timber-steel-design	392	381-398	NKL1
+timber-steel-design	395	381-398	LA2 NKL1
+timber-steel-design	396	381-398	HLA2
+timber-steel-design	397	381-398	NKL1
+timber-steel-design	445	440-449	NKL3
+timber-steel-design	447	440-449	γ Σ π
+timber-steel-design	449	440-449	γ
+timber-steel-design	810	808-816	α
+timber-steel-design	811	808-816	α
+timber-steel-design	812	808-816	α
+timber-steel-design	813	808-816	α
+timber-steel-design	815	808-816	α
+timber-steel-design	1108	1105-1113	GK0
+timber-steel-design	1203	1203-1212	β
+timber-steel-design	1205	1203-1212	ρ
+timber-steel-design	1206	1203-1212	ρ
+timber-steel-design	1207	1203-1212	ρ
+timber-steel-design	1208	1203-1212	ρ
+timber-steel-design	1209	1203-1212	ρ
+timber-steel-design	1210	1203-1212	ρ
+timber-steel-design	1211	1203-1212	ρ
+timber-steel-design	1212	1203-1212	ρ
+timber-steel-design	1300	1300-1305	ε
+timber-steel-design	1335	1332-1339	UPE400
+timber-steel-design	1347	1344-1356	IPE330
+timber-steel-design	1350	1344-1356	HE280
+timber-steel-design	1367	1365-1370	ε
+timber-steel-design	1368	1365-1370	ε α
+timber-steel-design	1369	1365-1370	ε
+timber-steel-design	1370	1365-1370	ψ α
+timber-steel-design	1605	1601-1613	α γ
+timber-steel-design	1606	1601-1613	γ
+timber-steel-design	1607	1601-1613	α γ
+timber-steel-design	1611	1601-1613	γ
+timber-steel-design	1612	1601-1613	γ
+timber-steel-design	1613	1601-1613	Σ γ
+timber-steel-design	1619	1617-1623	σ τ β γ
+timber-steel-design	1620	1617-1623	β
+timber-steel-design	1621	1617-1623	β γ τ
+timber-steel-design	1643	1641-1661	σ
+timber-steel-design	1644	1641-1661	σ
+timber-steel-design	1645	1641-1661	σ
+timber-steel-design	1646	1641-1661	τ
+timber-steel-design	1647	1641-1661	σ
+timber-steel-design	1648	1641-1661	σ
+timber-steel-design	1649	1641-1661	ψ
+timber-steel-design	1653	1641-1661	χ
+timber-steel-design	1655	1641-1661	χ
+timber-steel-design	1657	1641-1661	χ
+timber-steel-design	1659	1641-1661	σ
+timber-steel-design	1660	1641-1661	χ
+timber-steel-design	1661	1641-1661	θ μ
+timber-steel-design	1821	1819-1832	IfcBeam IfcColumn
+timber-steel-design	1822	1819-1832	IfcMechanicalFastener IfcPlate
+timber-steel-design	1823	1819-1832	IfcMember
+timber-steel-design	1824	1819-1832	IfcMember
+timber-steel-design	1825	1819-1832	IfcBeam IfcColumn IfcMember GL28
+timber-steel-design	1826	1819-1832	IfcWall
+timber-steel-design	1827	1819-1832	IfcSlab IfcWall
+timber-steel-design	1828	1819-1832	IfcMechanicalFastener
+timber-steel-design	1829	1819-1832	IfcMechanicalFastener
+timber-steel-design	1830	1819-1832	IfcFooting

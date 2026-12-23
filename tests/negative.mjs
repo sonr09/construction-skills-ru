@@ -10,7 +10,18 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const copy = mkdtempSync(join(tmpdir(), 'construction-ru-test-'))
 const check = 'tests/check.mjs'
 const calc = 'tests/calculations.mjs'
+const review = 'tests/review.mjs'
 const cases = [
+  [review, 'audit/scope-713.tsv', 'section\trow', 'section\tline', 'Изменена исходная выборка'],
+  [
+    review,
+    'skills/concrete-detailing/references/review.md',
+    '| 98 | Замена |',
+    '| 99 | Замена |',
+    'Строка вне выборки',
+  ],
+  [calc, 'skills/electrical-installations/references/review.md', '231,2 В', '229,2 В', '231,2'],
+  [calc, 'skills/stairs-vertical-circulation/references/review.md', '2047,2 мм', '2050 мм', '2047,2'],
   [
     check,
     'skills/concrete-detailing/SKILL.md',
@@ -58,9 +69,10 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc]) {
+  for (const script of [check, calc, review]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
+    assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)
   }
   for (const [script, name, from, to, reason] of cases) {
     const file = join(copy, name)
@@ -69,7 +81,10 @@ try {
     writeFileSync(file, s.replace(from, to))
     const result = run(script)
     writeFileSync(file, s)
-    assert(result.status > 0 && result.stderr.includes(reason), name + ' ' + result.stderr)
+    assert(
+      result.status > 0 && result.stderr.includes(reason),
+      [name, result.status, result.signal, result.stdout, result.stderr, result.error].join(' / '),
+    )
   }
   console.log('Обнаружено контрольных дефектов: ' + cases.length)
 } finally {

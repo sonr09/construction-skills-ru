@@ -393,4 +393,98 @@ eq(finish({}, true), 25)
 eq(finish({ Б: 3 }), 28)
 eq(finish({ Г: 1 }), 25)
 eq(Math.ceil(brick / 6), graph[2][2])
+// Независимые проверки результатов ручной сверки. Ищем числа в нужной строке,
+// чтобы совпадение в соседней таблице не скрывало дефект.
+function supplement(id) {
+  group = id + '/review'
+  return doc(id + '/references/review.md')
+}
+function reviewedLine(text, start) {
+  const match = text.split('\n').find((l) => l.startsWith('| ') && l.includes(start))
+  assert(match, group + ' / ' + start)
+  return match
+}
+
+const reviewRC = supplement('concrete-detailing')
+const gap = (n) => (300 - 2 * (25 + 8) - 16 * n) / (n - 1)
+printed(reviewRC, gap(7), 2)
+printed(reviewRC, gap(6), 1)
+assert(gap(7) < 25 && gap(6) > 25)
+const shear = reviewedLine(reviewRC, 'Две ветви Ø8')
+for (const spacing of [100, 150, 200, 250])
+  printed(shear, (((2 * Math.PI * 8 ** 2) / 4) * 1000) / spacing, 1)
+printed(reviewedLine(reviewRC, 'Интервал углов'), (Math.atan(1 / 2.5) * 180) / Math.PI, 2)
+const steps = supplement('stairs-vertical-circulation')
+const count = 1 + 2050 / 170.6
+printed(steps, count, 4)
+eq(Math.ceil(count), 14)
+for (const n of [13, 14]) {
+  printed(steps, (n - 1) * 170.6, 1)
+  printed(steps, 1188 * Math.sin(Math.PI / n), 2)
+}
+printed(reviewedLine(steps, 'На метр Ø10'), (((Math.PI * 10 ** 2) / 4) * 1000) / 200, 2)
+printed(reviewedLine(steps, 'Ø8 с шагом'), (((Math.PI * 8 ** 2) / 4) * 1000) / 150, 2)
+const materials = supplement('building-materials')
+for (const d of [14, 32, 40])
+  printed(reviewedLine(materials, 'При плотности 7850'), ((Math.PI * d ** 2) / 4) * 0.00785, 3)
+printed(materials, 160 / 320 - 0.45, 2)
+const massCheck = supplement('masonry-construction')
+printed(massCheck, 590 * (0.365 - 0.175), 1)
+for (const thickness of [0.175, 0.365]) {
+  const item = reviewedLine(massCheck, '590 × ' + thickness.toFixed(3).replace('.', ','))
+  printed(item, 590 * thickness, 2)
+  printed(item, 590 * thickness + 48, 2)
+}
+const solar = supplement('building-planning-spatial')
+printed(solar, 3 / Math.tan((11.5 * Math.PI) / 180), 2)
+const seismic = supplement('seismic-design')
+printed(seismic, 20 * 9.81, 1)
+printed(seismic, 20 * 9.81 * (0.8 / 9.81))
+const voltage = supplement('electrical-installations')
+const loss3 = (Math.sqrt(3) * 16 * 30) / (56 * 4)
+printed(voltage, loss3, 3)
+printed(voltage, (loss3 * 100) / 400, 3)
+printed(voltage, 2.89 * 80, 1)
+assert(2.89 * 80 > 230)
+for (const [nominal, precisions] of [
+  [10, [1, 1]],
+  [16, [3, 4]],
+  [20, [2, 2]],
+  [25, [2, 2]],
+  [32, [4, 5]],
+]) {
+  const example = reviewedLine(voltage, 'Ia = ' + nominal * 5 + ' ')
+  for (const [j, multiple] of [5, 10].entries())
+    printed(example, 230 / (nominal * multiple), precisions[j])
+}
+const burnt = supplement('fire-protection-building')
+for (const time of [30, 60, 90]) printed(burnt, 20 + 345 * Math.log10(8 * time + 1))
+const timber = supplement('timber-steel-design')
+const char = 0.7 * (30 - 4),
+  cut = char + 7
+for (const x of [char, cut, 160 - 2 * cut, 240 - cut]) printed(timber, x, 1)
+for (const x of [200 * 201, 300 * 16 * 8, 320 * 157]) printed(timber, x / 1000, 2)
+const grossWeight = supplement('structural-analysis')
+printed(grossWeight, (200 * 9.81) / 1000, 3)
+printed(grossWeight, (200 * 9.81 * 0.4) / 1000, 4)
+const wind = supplement('roofing-waterproofing')
+printed(wind, (60 - 45) / 30, 2)
+printed(wind, (1.6 * (60 - 45)) / 30, 2)
+const stiff = supplement('construction-bim')
+printed(stiff, ((3.2 - 3.193) / 3.2) * 100, 2)
+printed(stiff, (1.091 / 1.067 - 1) * 100, 2)
+const opening = supplement('openings-windows-doors')
+for (const L of [1.7, 1.5]) printed(opening, (20 * L * L) / 8, 3)
+const connection = supplement('construction-detailing')
+printed(connection, (12 - 10) * 1e-6 * 10000 * 40, 1)
+printed(connection, 0.09 * 12, 2)
+const co2 = supplement('sustainable-construction')
+printed(co2, 0.25 * 500 * 2)
+const checkId = supplement('ifc-model-validation')
+const validIfcId = (value) => /^[0-3][0-9A-Za-z_$]{21}$/.test(value)
+const sample = checkId.match(/\x60([^\x60]{22})\x60/)?.[1]
+assert(sample && validIfcId(sample))
+for (const bad of ['4' + sample.slice(1), sample.slice(0, -1) + '-', sample.slice(1)])
+  assert(!validIfcId(bad))
+
 console.log('Числовых проверок: ' + tested)

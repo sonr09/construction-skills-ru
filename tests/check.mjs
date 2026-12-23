@@ -151,7 +151,7 @@ for (const f of [
   const st = lstatSync(local(f))
   if (st.isDirectory()) continue
   if (f.startsWith('skills/'))
-    assert.match(f, /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|house|house-02))\.md$/)
+    assert.match(f, /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|house|house-02))\.md$/)
   if (f.endsWith('.md')) checkDoc(f, !f.startsWith('audit/') && !f.startsWith('tests/'))
 }
 for (const f of all('archive')) {
@@ -170,8 +170,8 @@ const registered = [
     /^\| \[([^\]]+)\]\((https:\/\/protect\.gost\.ru\/\S+?)\) \| (\d\d\.\d\d\.\d{4}) \| (Действует|Заменен) \|/gm,
   ),
 ]
-assert.equal(registered.length, 62)
-assert.equal(new Set(registered.map((x) => x[2])).size, 62)
+assert.equal(registered.length, 65)
+assert.equal(new Set(registered.map((x) => x[2])).size, 65)
 assert.deepEqual(
   registered.filter((x) => x[4] === 'Заменен').map((x) => x[1]),
   ['ГОСТ Р 57795-2017'],
