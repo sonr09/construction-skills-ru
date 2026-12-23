@@ -12,3 +12,11 @@
 | Найти профильную методику | [75-112](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/construction-skills-router/SKILL.md?plain=1#L75-L112) | [77](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/construction-skills-router/SKILL.md?plain=1#L77) |
 | Определить зависимые решения | [113-147](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/construction-skills-router/SKILL.md?plain=1#L113-L147) |  |
 | Сопоставить каталог | [148-152](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/construction-skills-router/SKILL.md?plain=1#L148-L152) |  |
+
+## Как применить таблицы
+
+Диапазон строк задаёт таблицу в архивном тексте. Ссылка в столбце «Задача» ведёт к российскому разделу по теме. «Расчёт» обозначает вычисление, «Метод» - проверку или порядок работы. Для строк «Норма» сверяйте первичный документ, для «Данные проекта» получите значения для объекта. Это указатель задач, а не подтверждение эквивалентности таблиц.
+
+| Строки | Задача | Основание | Что сделать |
+|---|---|---|---|
+| 77-111 | [Маршрутизация](../SKILL.md#зависимости-решений) | Метод | Связать действие с профильным разделом, затем проверить зависимые решения по каталогу. |
