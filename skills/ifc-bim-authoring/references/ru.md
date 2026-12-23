@@ -36,6 +36,20 @@
 
 ## Размещение, ссылка и состав
 
+Проверка связей после чтения по схеме IFC 4.3.2.0. В таблице приведены имена атрибутов в документации buildingSMART. Пары задают направление проверки, а не команды конкретного редактора.
+
+| Связь | Откуда | К чему | Контрольный дефект |
+|---|---|---|---|
+| [IfcRelAggregates](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelAggregates.htm) | RelatingObject | RelatedObjects | Этаж включён в состав самого себя |
+| [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Экземпляр стены имеет два основных контейнера |
+| [IfcRelReferencedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Дополнительную ссылку приняли за второй экземпляр |
+| [IfcRelVoidsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelVoidsElement.htm) | RelatingBuildingElement | RelatedOpeningElement | У окна есть заполнение, но вырез не связан со стеной |
+| [IfcRelFillsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelFillsElement.htm) | RelatingOpeningElement | RelatedBuildingElement | У двери связь ведёт к другому проёму |
+| [IfcRelDefinesByType](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelDefinesByType.htm) | RelatingType | RelatedObjects | После замены блока потеряна ссылка на тип |
+| [IfcRelAssignsToGroup](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelAssignsToGroup.htm) | RelatingGroup | RelatedObjects | Труба в нужном помещении, но вне назначенной системы |
+
+Для пары стена - окно сначала найдите [IfcOpeningElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOpeningElement.htm). Сопоставьте идентификаторы проёма в двух связях. Затем проверьте пересечение фактических тел и объём выреза. Наличие связи без геометрии или совпадение координат без связи не подтверждает корректность обмена.
+
 Одна физическая колонна может пересекать несколько этажей. Для IFC 4.3.2 основная связь пространственного включения имеет ограничение «a single spatial structure element». Дополнительные связи отражают участие элемента в других пространственных частях. [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) · [IfcRelReferencedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm)
 
 | Задача | Представление | Как проверить количество |
