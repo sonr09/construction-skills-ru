@@ -1,24 +1,20 @@
 {
-  "name": "construction-skills",
-  "version": "1.0.0",
-  "description": "33 agent-neutral DACH building design & engineering skills (Eurocodes, GEG/LBO, building physics, BIM/IFC, FreeCAD) for MCP-capable AI agents.",
+  "name": "construction-skills-ru",
+  "version": "1.0.0-ru.1",
+  "description": "33 профильных навыка и маршрутизатор для проектирования дома в России.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/felixkarevo/construction-skills.git"
+    "url": "git+https://github.com/sonr09/construction-skills-ru.git"
   },
-  "homepage": "https://github.com/felixkarevo/construction-skills",
+  "homepage": "https://github.com/sonr09/construction-skills-ru",
   "keywords": [
     "agent-skills",
     "construction",
-    "building-design",
-    "civil-engineering",
-    "eurocodes",
-    "din-standards",
-    "geg",
-    "freecad",
-    "bim",
-    "ifc"
+    "russia",
+    "structural-engineering",
+    "architecture",
+    "bim"
   ],
   "files": [
     "skills/",

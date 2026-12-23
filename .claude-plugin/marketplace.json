@@ -1,16 +1,16 @@
 {
-  "name": "construction-skills",
+  "name": "construction-skills-ru",
   "owner": {
-    "name": "felixkarevo"
+    "name": "sonr09"
   },
   "metadata": {
     "pluginRoot": "./"
   },
   "plugins": [
     {
-      "name": "construction-skills",
+      "name": "construction-skills-ru",
       "source": "./",
-      "description": "33 discipline skills for DACH building design and engineering: planning, structural, building physics, materials, detailing, services (TGA/ELT), delivery, whole-life, BIM/IFC and FreeCAD modeling. Read the root SKILL.md router first; simple-first-building governs every design decision.",
+      "description": "33 профильных навыка и маршрутизатор для проектирования дома в России.",
       "skills": [
         "./skills/accessibility-universal-design",
         "./skills/bim-management",
@@ -23,18 +23,18 @@
         "./skills/building-services-tga",
         "./skills/building-typology",
         "./skills/concrete-detailing",
+        "./skills/construction-bim",
         "./skills/construction-detailing",
         "./skills/construction-drawing-sketching",
-        "./skills/construction-freecad-bim",
         "./skills/construction-scheduling-site",
         "./skills/construction-skills-router",
-        "./skills/cost-management-din276",
+        "./skills/cost-management-ru",
         "./skills/electrical-installations",
         "./skills/existing-structures-retrofit",
         "./skills/fire-protection-building",
         "./skills/geotechnics-foundations",
+        "./skills/ifc-bim-authoring",
         "./skills/ifc-model-validation",
-        "./skills/ifcopenshell-bim-authoring",
         "./skills/masonry-construction",
         "./skills/openings-windows-doors",
         "./skills/roofing-waterproofing",
