@@ -13,7 +13,35 @@ const calc = 'tests/calculations.mjs'
 const review = 'tests/review.mjs'
 const textReview = 'tests/text-review.mjs'
 const limits = 'tests/limits.mjs'
+const inputs = 'tests/inputs.mjs'
+const acoustics = 'skills/building-acoustics/references/inputs.md'
+const link = '[Вне таблиц 237](text-review.md#глава-5)'
 const cases = [
+  [inputs, 'audit/scope-612.tsv', 'section\tkind', 'section\ttype', 'Изменён срез исходных данных'],
+  [inputs, acoustics, link, link + ' · ' + link, 'Повтор привязки'],
+  [inputs, acoustics, ' · [Вне таблиц 1114](text-review.md#глава-15)', '', 'Нет карточки для'],
+  [
+    inputs,
+    acoustics,
+    '306, 313, 325, 332, 340',
+    '306, 313, 332, 340',
+    'Неверная привязка исходных данных',
+  ],
+  [
+    inputs,
+    'skills/structural-analysis/references/inputs.md',
+    '[Строка таблицы 119]',
+    '[Вне таблиц 119]',
+    'Неверная привязка исходных данных',
+  ],
+  [inputs, acoustics, 'Ведомость отделки, паспорта и замеры.', '?', 'Нет источника или сверки'],
+  [
+    inputs,
+    acoustics,
+    'Отложите расчёт поверхностной массы и её вклада в изоляцию.',
+    '',
+    'Не разделены предварительный и отложенный результаты',
+  ],
   [review, 'audit/scope-78.tsv', 'section\trow', 'section\tline', 'Изменён срез 78 строк таблиц'],
   [calc, 'skills/building-physics-thermal-moisture/references/review.md', '0,9436', '0,6000', '0,9436'],
   [
@@ -150,7 +178,7 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc, review, textReview, limits]) {
+  for (const script of [check, calc, review, textReview, limits, inputs]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
     assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)

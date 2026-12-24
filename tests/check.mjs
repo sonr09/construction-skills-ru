@@ -153,7 +153,7 @@ for (const f of [
   if (f.startsWith('skills/'))
     assert.match(
       f,
-      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|house|house-02))\.md$/,
+      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|inputs|house|house-02))\.md$/,
     )
   if (f.endsWith('.md')) checkDoc(f, !f.startsWith('audit/') && !f.startsWith('tests/'))
 }
