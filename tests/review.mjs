@@ -25,6 +25,27 @@ const plus = (a, b) => a.map((n, i) => n + b[i])
 const sourceNames = JSON.parse(read('audit/coverage.json'))
 const rawUrl = (id, n) => '../archive/' + sourceNames[id].source + '.txt#L' + n + '-L' + n
 
+// Срез из ef0111a. Идентификатор раздела, строка и таблица должны остаться прежними.
+const prior = read('audit/scope-78.tsv')
+assert.equal(
+  createHash('sha256').update(prior).digest('hex'),
+  '6356e1e48e11512c512b6c64456b43dc657fa40b1aef4751d5a79645bffdb0c0',
+  'Изменён срез 78 строк таблиц',
+)
+const original = new Map(
+  prior
+    .trimEnd()
+    .split('\n')
+    .slice(1)
+    .map((line) => {
+      const [id, n, span, previous] = line.split('\t')
+      const key = id + ':' + n
+      assert(entries.get(key)?.span === span && previous, 'Нет исходной строки ' + key)
+      return [key, previous]
+    }),
+)
+assert.equal(original.size, 78)
+
 export function review() {
   const cases = new Set(),
     details = [],
@@ -82,10 +103,18 @@ export function review() {
   for (const key of entries.keys()) assert(cases.has(key), 'Нет решения ' + key)
   assert.equal(groups.size, 223)
   assert.equal(bySkill.size, 32)
-  return { details, bySkill, totals: [...bySkill.values()].reduce(plus, zero()) }
+  const followUp = details.filter((d) => original.has(d.id + ':' + d.n))
+  for (const row of followUp) {
+    const key = row.id + ':' + row.n
+    assert(row.note !== original.get(key), 'Нет нового решения ' + key)
+  }
+  assert.equal(followUp.length, 78)
+  assert.equal(new Set(followUp.map((d) => d.id)).size, 20)
+  assert.equal(new Set(followUp.map((d) => d.id + ':' + d.span)).size, 45)
+  return { details, followUp, bySkill, totals: [...bySkill.values()].reduce(plus, zero()) }
 }
 
-function report({ details, bySkill, totals }) {
+function report({ details, followUp, bySkill, totals }) {
   const remaining = details.filter((d) => d.absent).length
   const lines = [
     '# Ручная сверка 713 строк',
@@ -109,6 +138,36 @@ function report({ details, bySkill, totals }) {
     'В основной методике после правок буквальный поиск по-прежнему выделяет ' +
       remaining +
       ' строк из исходных 713. Он не распознаёт смену символов, отказ от иностранного коэффициента и пояснения в отдельном файле. Число текстовых несовпадений не равно числу нерешённых задач. Все 713 решений хранятся в соответствующих папках навыков. Для выгрузки со всеми выводами см. [проверки](../tests/README.md).',
+    '',
+    '## Повторная проверка 78 строк',
+    '',
+    'На этапе [ef0111a](https://github.com/sonr09/construction-skills-ru/tree/ef0111abb184231ca3d4f6815edcdc0edcedb9e0) ограничения оставались по [78 строкам](scope-78.tsv) в 45 таблицах 20 разделов. Все они повторно проверены 24.12.2026 и входят в итог по 713 строкам. Для сравнения прежнего и нового решения доступна [выгрузка](../tests/README.md#повторная-проверка-строк-таблиц). См. [источники и границы расчётов](standards.md#повторная-проверка-строк-таблиц).',
+    '',
+    '| Решение | Строк из 78 |',
+    '|---|---:|',
+    ...statuses.map(
+      (status) => '| ' + status + ' | ' + followUp.filter((d) => d.status === status).length + ' |',
+    ),
+    '',
+    'Проверенные иностранные значения помогают воспроизвести пример. Их проверка не означает, что коэффициент применим к российскому проекту. Статус «Данные объекта» сохраняет запрос конкретного паспорта, испытания, геометрии или условий работы.',
+    '',
+    '| Раздел | Номера пересмотренных строк, ссылки на расчёты |',
+    '|---|---|',
+    ...[...new Set(followUp.map((d) => d.id))].map((id) => {
+      const title = read('skills/' + id + '/references/review.md')
+        .split('\n')[0]
+        .slice(2)
+      return (
+        '| ' +
+        title +
+        ' | ' +
+        followUp
+          .filter((d) => d.id === id)
+          .map((d) => '[' + d.n + '](../' + d.ref + ')')
+          .join(', ') +
+        ' |'
+      )
+    }),
     '',
     '## Разделы',
     '',
@@ -142,7 +201,19 @@ function report({ details, bySkill, totals }) {
   )
   for (const { id, n, ref, status, note } of details)
     if (status === 'Ограничение')
-      lines.push('| [' + n + '](' + rawUrl(id, n) + ') | [' + id + '](../' + ref + ') | ' + note + ' |')
+      lines.push(
+        '| [' +
+          n +
+          '](' +
+          rawUrl(id, n) +
+          ') | [' +
+          id +
+          '](../' +
+          ref +
+          ') | ' +
+          note.replaceAll('](limits.md#', '](../skills/' + id + '/references/limits.md#') +
+          ' |',
+      )
   return lines.join('\n') + '\n'
 }
 if (
@@ -151,7 +222,8 @@ if (
   realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
 ) {
   const result = review()
-  if (process.argv.includes('--tsv')) {
+  const focused = process.argv.includes('--tsv-78')
+  if (process.argv.includes('--tsv') || focused) {
     const out = [
       [
         'Раздел',
@@ -161,13 +233,28 @@ if (
         'Категория',
         'Исходный сигнал',
         'Текущий сигнал',
+        ...(focused ? ['Ограничение на этапе ef0111a'] : []),
         'Решение',
         'Обоснование',
         'Разбор',
       ],
     ]
-    for (const { id, n, span, kind, terms, absent, status, note, ref } of result.details)
-      out.push([id, sourceNames[id].source + '.txt', n, span, kind, terms, absent, status, note, ref])
+    for (const { id, n, span, kind, terms, absent, status, note, ref } of focused
+      ? result.followUp
+      : result.details)
+      out.push([
+        id,
+        sourceNames[id].source + '.txt',
+        n,
+        span,
+        kind,
+        terms,
+        absent,
+        ...(focused ? [original.get(id + ':' + n)] : []),
+        status,
+        note,
+        ref,
+      ])
     for (const r of out) {
       assert(!r.some((cell) => /[\r\n\t]|^\s*[=+@-]/.test(cell)))
       process.stdout.write(r.join('\t') + '\n')

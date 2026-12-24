@@ -5,6 +5,7 @@ base.garant.ru
 bukva.ai
 e-ecolog.ru
 files.stroyinf.ru
+gaprojekt.com
 github.com
 gostassistent.ru
 gostguru.com
@@ -15,10 +16,12 @@ matest.ru
 meganorm.ru
 nav.tn.ru
 ntm.ru
+pmc.ncbi.nlm.nih.gov
 protect.gost.ru
 rags.ru
 ru-bezh.ru
 ru.wikisource.org
+sections.arcelormittal.com
 steel-development.ru
 steelconstruction.info
 sudact.ru
@@ -32,7 +35,9 @@ www.facade.ru
 www.frcds.ru
 www.is-argebau.de
 www.kontur-extern.ru
+www.leichtbeton.de
 www.mos.ru
+www.phd.eng.br
 www.teo.ru
 www.teoc.ru
 xn--c1ad2agd.xn--p1ai

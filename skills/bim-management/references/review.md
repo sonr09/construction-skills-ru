@@ -17,7 +17,7 @@
 - У [Pset_StairCommon](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_StairCommon.htm) и [Pset_StairFlightCommon](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_StairFlightCommon.htm) сравните требуемую и фактическую высоту по разрезу. Два совпадающих значения в файле без обмера не подтверждают геометрию.
 - Для [Pset_WallCommon](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_WallCommon.htm) проверьте раздельно истинное, ложное и отсутствующее значение LoadBearing. Для отсева неопределённых стен сначала получите полную выборку этажа.
 
-Для прежних выпусков схем перечень сущностей, состояние подтипов и все варианты наборов заново не пересчитаны. При обмене сравните списки классов и свойства на фактической паре файлов.
+Для трёх выпусков заново подсчитаны объявления сущностей. Для свойств проверены отдельные наборы. Число сущностей не доказывает совместимость схем и всех подтипов. При обмене сравните списки классов и свойства на фактической паре файлов.
 
 ### Строки 397-408
 
@@ -67,9 +67,9 @@
 
 | Строка | Решение | Как применить результат |
 |---:|---|---|
-| 608 | Ограничение | IFC2X3 TC1 идентифицируйте по согласованной схеме и профилю. Число 653 не является проверкой файла. |
-| 609 | Ограничение | Для IFC4 ADD2 TC1 сверьте конкретный выпуск словаря. Количество 776 не использовано как критерий соответствия. |
-| 610 | Ограничение | IFC4X3_ADD2 отличайте от других выпусков IFC4.3. Число 876 не проверялось по полному EXPRESS. |
+| 608 | Сверено | В [EXPRESS IFC2X3 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/IFC2X3_TC1.exp) после удаления комментариев найдены 653 объявления ENTITY, 653 разных имени и столько же закрытий END_ENTITY. Включены 97 абстрактных сущностей. Для поставки проверьте FILE_SCHEMA, согласованный профиль и фактические экземпляры. В имени схемы IFC2X3 нет номера исправления. |
+| 609 | Сверено | В [IFC4 ADD2 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/IFC4_ADD2_TC1.exp) проверены 776 уникальных объявлений ENTITY, из них 123 абстрактных. Заголовок IFC4 не отличает этот выпуск от других исправлений. В ведомости обмена зафиксируйте файл схемы и контрольную сумму. Для спорного класса сравните само объявление и наследование. |
+| 610 | Сверено | В [IFC4X3_ADD2](https://github.com/buildingSMART/Standards-builds/blob/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/IFC4X3_ADD2.exp) пересчитаны 876 уникальных ENTITY, включая 133 абстрактных. TYPE и наборы свойств в число не входят. Для контроля сравните число начал и концов объявлений. При переходе между выпусками выделите добавленные и исключённые имена по множествам. Разность 876 − 776 = 100 сама по себе не даёт списка новых классов. |
 
 ### Строки 637-668
 
@@ -131,7 +131,7 @@
 | 700 | Данные объекта | Для IfcRailing размер поручня и высоту ограждения проверяйте раздельно. Сверьте точные поля и единицы в схеме получателя. |
 | 701 | Уточнение | У IfcFooting и IfcPile одного признака LoadBearing недостаточно для расчёта. Свяжите элемент с грунтом, отметками и реакциями. |
 | 702 | Уточнение | Для IfcSpace различайте NetPlannedArea и измеренную чистую площадь. Не заменяйте фактическое количество плановым. |
-| 703 | Ограничение | Тепловое задание помещения передайте с единицами, пределами и сезоном. Поддержку Pset_SpaceThermalRequirements и типов зон проверьте в целевой версии. |
+| 703 | Уточнение | В [IFC2X3 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/psd_IFC2x3/Pset_SpaceThermalRequirements.xml) Pset_SpaceThermalRequirements относится к IfcSpace и IfcZone, в [IFC4 ADD2 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/psd_IFC4_ADD2_TC1/Pset_SpaceThermalRequirements.xml) также к IfcSpatialZone. В [словаре IFC4X3_ADD2](https://github.com/buildingSMART/Standards-builds/blob/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/annex-a-psd.zip) используйте Pset_SpaceHVACDesign. Сопоставьте SpaceTemperatureWinterMin с TemperatureWinterMin, SpaceTemperature с TemperatureSetPoint только для уставки. Для HumiditySetPoint укажите долю, например 0,45 для 45 %. NaturalVentilationRate и MechanicalVentilationRate заданы в обменах в час. При 90 м³/ч и объёме 60 м³ получите 1,50 ч⁻¹. |
 | 704 | Уточнение | Для IfcBuildingStorey разделите входной этаж EntranceLevel и признак AboveGround. Неизвестный статус этажа оставьте открытым. |
 | 705 | Уточнение | Для IfcBuilding сопоставьте BuildingID с реестром проекта. FireProtectionClass не переводите в российскую классификацию без основания. |
 | 706 | Замена | Для IfcSite в Pset_SiteCommon запишите базу площадей. SiteCoverageRatio и FloorAreaRatio не подтверждают местный градостроительный регламент. |
@@ -150,9 +150,9 @@
 | 761 | Уточнение | При обмене между выпусками проверяйте выборку IfcBuildingElement и IfcBuiltElement на одних и тех же стенах. Пустая выборка требует проверки фильтра. |
 | 762 | Уточнение | При появлении IfcFacility отделите инфраструктуру от IfcBuilding. Сверьте состав участка после обратной передачи. |
 | 763 | Замена | Отсутствие IfcRelSpaceBoundary2ndLevel не доказывает невозможность любого теплового расчёта. Укажите, какие границы придётся восстанавливать. |
-| 764 | Ограничение | При отсутствии IfcSpatialZone в приёмнике сохраните геометрию и состав зоны в согласованной форме. Автоматическую равноценность IfcZone не принимайте. |
+| 764 | Уточнение | В [IFC2X3 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/IFC2X3_TC1.exp) есть IfcZone, а IfcSpatialZone отсутствует. В [IFC4 ADD2 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/IFC4_ADD2_TC1.exp) и [IFC4X3_ADD2](https://github.com/buildingSMART/Standards-builds/blob/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/IFC4X3_ADD2.exp) есть оба класса. Для группы помещений сверьте участников через IfcRelAssignsToGroup. Для пространственной зоны отдельно сохраните границы и положение. Если приёмник поддерживает только группу, зафиксируйте потерю геометрии и проверьте по идентификаторам, какие помещения вошли в неё. |
 | 765 | Уточнение | Для классов StandardCase проверяйте статус по отдельности. Включите старые подтипы в контрольную выборку, не создавая дублей. |
-| 766 | Ограничение | Для IfcElectricDistributionPoint требуется согласованное сопоставление классов и портов. Смена заголовка файла не преобразует сущности. |
+| 766 | Уточнение | В [IFC2X3 TC1](https://github.com/buildingSMART/IFC4.x-development/blob/19face76fd7bf6323804ee70c95b17e0ce72afd3/reference_schemas/IFC2X3_TC1.exp) у IfcElectricDistributionPoint функция записана в DistributionPointFunction. В двух проверенных выпусках IFC4 и IFC4.3 этого класса нет. Для щита с функцией DISTRIBUTIONBOARD проверьте [IfcElectricDistributionBoard](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcElectricDistributionBoard.htm) с тем же значением PredefinedType. ALARMPANEL не входит в его перечисление. Согласуйте отдельное сопоставление, сверьте порты, цепи и назначение после обмена. |
 
 ### Строки 781-786
 
@@ -170,7 +170,7 @@
 | Строка | Решение | Как применить результат |
 |---:|---|---|
 | 794 | Замена | Для поиска IfcWall и Pset_WallCommon используйте опубликованные определения выбранной версии без привязки к расположению служебных файлов. |
-| 795 | Ограничение | Число файлов свойств и количеств не подтверждает полноту словаря. Сверьте необходимые наборы и их применимость. |
+| 795 | Сверено | В [архиве определений IFC4X3_ADD2](https://github.com/buildingSMART/Standards-builds/blob/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/annex-a-psd.zip) размером 793651 байт пересчитаны 645 Pset и 115 Qto. Всего 760 файлов XML и 760 уникальных имён верхнего уровня. Для воспроизведения отберите версию IfcVersion, проверьте имена и классы применимости каждого нужного набора. Совпадение числа файлов не обнаружит подмену одного поля. |
 | 796 | Уточнение | Формальные типы, перечисления и ограничения проверяйте по EXPRESS целевого выпуска. Не подменяйте его числом сущностей. |
 | 797 | Уточнение | При сравнении словарей ищите изменение типа, единицы и применимости, а не только добавленные имена. |
 | 798 | Сверено | Текстовое описание свойства сверяйте с формальным определением в одной редакции. При расхождении отложите автоматическое преобразование. |

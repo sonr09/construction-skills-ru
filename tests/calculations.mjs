@@ -1019,4 +1019,186 @@ function limit(i, n, digits = 0) {
   eq(Number(v1), Number(v2), 0)
 }
 
+// Срез 78 строк. У каждой проверки свой ключ, числа из адресов ссылок не используются.
+{
+  const item = (id, line) => {
+    const row = supplement(id)
+      .split('\n')
+      .find((s) => s.startsWith('| ' + line + ' | '))
+    group = id + ' / строка ' + line
+    assert(row, group)
+    const body = row
+      .split(' | ')[2]
+      .replace(/\]\([^)]+\)/g, ']')
+      .replaceAll('−', '-')
+    return (n, digits = 0) => printed(body, n, digits)
+  }
+  const bim = (n) => item('bim-management', n)
+  for (const [n, total, abstract] of [
+    [608, 653, 97],
+    [609, 776, 123],
+    [610, 876, 133],
+  ]) {
+    bim(n)(total)
+    bim(n)(abstract)
+  }
+  bim(703)(90 / 60, 2)
+  bim(795)(645 + 115)
+  const power = item('building-acoustics', 934)
+  for (const alpha of [0.88, 0.95, 0.97, 0.7]) power(10 * alpha, 1)
+  const gypsum = (n) => item('building-materials', n)
+  gypsum(280)((100 * 1.5 * 18.015) / 172.17, 2)
+  gypsum(283)((100 * 18.015) / 2 / 136.14, 2)
+  gypsum(286)(136.14 - 56.08, 2)
+  // ГОСТ EN 673. Вязкость в Па·с, λ в Вт/(м·К), теплоёмкость в Дж/(кг·К).
+  const gases = [
+    [1.232, 1.761e-5, 0.02496, 1008],
+    [1.699, 2.164e-5, 0.01684, 519],
+    [3.56, 2.4e-5, 0.009, 245],
+    [5.689, 2.226e-5, 0.00529, 161],
+  ]
+  const glazing = (n) => item('building-physics-thermal-moisture', n)
+  for (const [gas, values] of gases.entries()) {
+    const [rho, eta, k, c] = values.map((p, j) => 0.9 * p + 0.1 * gases[0][j])
+    for (const dual of [false, true]) {
+      const gap = dual ? 0.012 : 0.016,
+        check = glazing(dual ? 544 : 543)
+      const rad = (e) => (4 * 5.67e-8 * 283 ** 3) / (1 / e + 1 / 0.837 - 1)
+      const R = (dt, e) => {
+        const gr = (9.81 * gap ** 3 * dt * rho ** 2) / (283 * eta ** 2)
+        const pr = (eta * c) / k
+        const nu = Math.max(1, 0.035 * (gr * pr) ** 0.38)
+        const h = (nu * k) / gap
+        if (!dual && gas === 1) {
+          check(nu, 4)
+          check(rad(e), 4)
+          check(h, 4)
+        }
+        return 1 / (h + rad(e))
+      }
+      let resistance
+      if (!dual) resistance = R(15, 0.05)
+      else {
+        let first = 7.5
+        for (let it = 0; it < 100; it++) {
+          const cold = R(first, 0.1),
+            warm = R(15 - first, 0.837)
+          const next = (15 * cold) / (cold + warm)
+          if (Math.abs(first - next) < 1e-10) {
+            resistance = cold + warm
+            break
+          }
+          first = next
+        }
+        assert(Number.isFinite(resistance), 'Итерации стеклопакета не сошлись')
+        if (gas === 2) {
+          check(first, 2)
+          check(15 - first, 2)
+        }
+      }
+      check(1 / (0.012 + 1 / 25 + 1 / 7.7 + resistance), 4)
+    }
+  }
+  const pipe = item('building-services-tga', 714)
+  const angle = 2 * Math.acos(1 - 2 * 0.6),
+    wet = (0.25 ** 2 * (angle - Math.sin(angle))) / 8
+  pipe(wet, 5)
+  pipe(0.7 * wet * 1000, 2)
+  const rc = (n) => item('concrete-detailing', n)
+  rc(606)(Math.min(10 * 20, 300))
+  rc(606)(Math.min(15 * 20, 500))
+  rc(606)(Math.min(10 * 20, 300, 360 / 2))
+  rc(672)(0.001 * 350 * Math.min(300 / 2, 200), 2)
+  for (const d of [8, 10]) rc(672)((Math.PI * d * d) / 4, 2)
+  rc(690)(6 * 8)
+  rc(762)(3 / 0.25)
+  for (const d of [16, 20]) rc(1254)(d * (d < 20 ? 5 : 8))
+  rc(1259)(Math.min(2 * 160, 400))
+  rc(1259)((((Math.PI * 10 ** 2) / 4) * 1000) / 200, 2)
+  rc(1262)(4 / 0.2)
+  item('existing-structures-retrofit', 507)(48 / 0.6 / 0.4 / 1000, 2)
+  const fire = (n) => item('fire-protection-building', n)
+  fire(374)(20 + 8 + 16 / 2)
+  for (const speed of [0.9, 1.2]) fire(549)((13 - 3) * speed)
+  fire(998)((900 - 300) / 3 + 1)
+  const soil = (n) => item('geotechnics-foundations', n)
+  soil(808)(2 * 80 - (800 - 650))
+  soil(862)(0.3 * 30)
+  soil(862)(4000 * 0.003)
+  const neutral = Math.sqrt((5 * 0.01) ** 2 + 2 * 5 * 0.01) - 5 * 0.01
+  soil(864)(neutral, 5)
+  soil(864)(250 * neutral, 2)
+  const stone = (n) => item('masonry-construction', n)
+  stone(340)(1.5 * 0.85, 3)
+  stone(345)(1.4 * 0.8, 2)
+  stone(345)(1.3 * 0.7, 2)
+  for (const k of [0.44, 0.52]) stone(1040)(0.3 / k, 3)
+  const lintel = item('openings-windows-doors', 490)
+  lintel(3000 / 200)
+  lintel(3000 / 150)
+  item('roofing-waterproofing', 876)(160 * 1.1)
+  const seismic = (n) => item('seismic-design', n)
+  seismic(1341)((120 + 110) / (105 + 95), 2)
+  seismic(1341)((85 + 110) / (105 + 95), 3)
+  for (const q of [10, 20]) seismic(1355)(q * 3.5)
+  const stair = item('stairs-vertical-circulation', 976),
+    q = 1.35 * 7.89 + 1.5 * 3
+  stair(q, 4)
+  stair((q * 2.75 ** 2) / 8, 4)
+  stair((q * 2.75 ** 2) / 8, 2)
+  stair((q * 2.75) / 2, 2)
+  const str = (n) => item('structural-analysis', n)
+  for (const k of [0.5, (0.5 + 1 / 3) / 2]) str(787)(k * ((18 * 3 ** 2) / 2 + 5 * 3))
+  const eccentricity = 30 + Math.max(3600 / 600, 300 / 30, 10),
+    critical = (Math.PI ** 2 * 2400) / 3 ** 2
+  str(1202)(eccentricity)
+  str(1202)(critical, 2)
+  str(1202)((600 * eccentricity) / 1000 / (1 - 600 / critical), 2)
+  str(1209)(100 * 0.33)
+  item('structural-systems', 1194)(Math.max(30, 18 + 17))
+  item('structural-systems', 1194)(Math.max(30, 10 + 12))
+  item('timber-building-renovation', 415)(((56 - 50) * 100) / 50)
+  item('timber-building-renovation', 416)(16000 / 20 ** 2, 1)
+  const wood = (n) => item('timber-steel-design', n)
+  for (const E of [9, 6]) wood(385)(E * 0.75, 2)
+  wood(388)(3500 / 1400, 2)
+  wood(390)(2 * (1 + 2.25), 2)
+  wood(392)(2 * (1 + 1.5) * 1.1 ** 4, 2)
+  wood(395)(1.2 * (1 + 3), 1)
+  for (const k of [2.25, 3]) wood(396)(1.6 * (1 + k), 2)
+  const EA = 10000 * 100 * 40
+  const gamma = 1 / (1 + (Math.PI ** 2 * EA * 100) / (2000 * 4000 ** 2))
+  const rigidity =
+    2 * ((10000 * 100 * 40 ** 3) / 12 + gamma * EA * 120 ** 2) + (6000 * 10 * 200 ** 3) / 12
+  wood(447)(gamma, 5)
+  wood(447)(rigidity / 1e11, 4)
+  wood(447)((10 * gamma * EA * 120 * 100) / rigidity, 3)
+  wood(449)((2 * 1.5 * 100 * (80 - 10)) / 1000)
+  for (const k of [0.65, 0.7]) wood(1207)(30 * k, 1)
+  for (const [a, b] of [
+    [0.65, 0.5],
+    [0.7, 0.55],
+  ])
+    wood(1208)(a + ((b - a) * (370 - 290)) / (450 - 290), 3)
+  wood(1210)(20 - 10 * 0.9)
+  wood(1211)(Math.sqrt(20 / 12), 3)
+  eq(Math.sqrt(450 / 600) * Math.sqrt(20 / 15), 1)
+  wood(1350)((50 * 6 ** 2) / 8)
+  wood(1350)(225 / (1012 * 0.235), 3)
+  wood(1350)(1112 * 0.235, 2)
+  wood(1368)((800 / 8) * Math.sqrt(240 / 206000), 4)
+  wood(1370)((160 - -80) / 160, 2)
+  for (const factor of [1, 0.5])
+    wood(1612)(((factor * 360 * 400) / 1.25 + (235 * 1200) / Math.sqrt(3)) / 1000, 2)
+  const modes = [(4 * 6000) / 40, (2 * 6000 + 30 * 400) / (40 + 30), 400]
+  wood(1613)(Math.min(...modes), 2)
+  const xi = 1 - 60000 / (0.712 * 12 * 20000)
+  wood(1648)(xi, 5)
+  wood(1648)(3 / xi, 3)
+  wood(1648)(60000 / 20000 + 3e6 / xi / 666667, 2)
+  wood(1661)(6000 / 1200)
+  wood(1661)(235 * 0.61, 2)
+  wood(1661)(206000 * 0.73)
+}
+
 console.log('Числовых проверок: ' + tested)

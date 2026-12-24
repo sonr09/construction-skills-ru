@@ -178,8 +178,8 @@ const registered = [
     /^\| \[([^\]]+)\]\((https:\/\/protect\.gost\.ru\/\S+?)\) \| (\d\d\.\d\d\.\d{4}) \| (Действует|Заменен) \|/gm,
   ),
 ]
-assert.equal(registered.length, 91)
-assert.equal(new Set(registered.map((x) => x[2])).size, 91)
+assert.equal(registered.length, 101)
+assert.equal(new Set(registered.map((x) => x[2])).size, 101)
 assert.deepEqual(
   registered.filter((x) => x[4] === 'Заменен').map((x) => x[1]),
   ['ГОСТ Р 57795-2017'],

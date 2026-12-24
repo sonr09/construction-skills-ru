@@ -12,7 +12,7 @@
 
 Контрольные пары. У строки `1xS3BCk291UvhgP2a6eflL` допустимая форма. После замены первой цифры на 4 длина сохранится, но формат нарушится. После замены последнего символа на дефис формат тоже нарушится.
 
-Коды PJS, SPS, GEM и другие ниже сохранены для чтения исходного протокола. Актуальность каждого номера в действующей версии конкретной службы не подтверждена. Проверку объекта выполняйте по его схеме и договору. Например, различайте локальную привязку [IfcProduct](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcProduct.htm), включение в [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) и отношение [IfcRelPositions](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelPositions.htm).
+Коды PJS, SPS, GEM и другие ниже сохранены для чтения исходного протокола. Для SPS001, PJS003, IFC102, PSE001 и BLT003 сверены версии в репозитории buildingSMART. Состав правил в конкретной службе проверьте по её отчёту. Проверку объекта выполняйте по его схеме и договору. Например, различайте локальную привязку [IfcProduct](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcProduct.htm), включение в [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) и отношение [IfcRelPositions](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelPositions.htm).
 
 ### Строки 71-77
 
@@ -20,7 +20,7 @@
 
 | Строка | Решение | Как применить результат |
 |---:|---|---|
-| 74 | Ограничение | Статус правил сертификации зависит от выпуска набора проверок. Требуйте идентификатор, версию и полный текст. Код сам по себе не задаёт российское требование. |
+| 74 | Уточнение | Сверены метки [SPS001 v2](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/SPS/SPS001_Basic-spatial-structure-for-buildings.feature), [PJS003 v1](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/PJS/PJS003_Globally-Unique-Identifiers.feature), [IFC102 v6](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/IFC/IFC102_Absence-of-deprecated-entities.feature) и [PSE001 v4](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/PSE/PSE001_Standard-properties-and-property-sets-validation.feature) на одном снимке buildingSMART. Все четыре помечены implementer-agreement. Сохраните выпуск, условия запуска и реальный отчёт. Отдельно различайте несоответствие и неприменимость. Метка правила сама по себе не подтверждает обязательность в программе сертификации конкретной поставки. |
 | 75 | Замена | Для рекомендаций отрасли укажите серьёзность по договору обмена. Не понижайте все сообщения до предупреждения по одному названию группы. |
 
 ### Строки 183-198
@@ -46,7 +46,7 @@
 | Строка | Решение | Как применить результат |
 |---:|---|---|
 | 204 | Сверено | Формат GlobalId проверен по IfcGloballyUniqueId. Длина 22 знака, первый 0-3, далее символы алфавита IFC. Отдельно проверяйте повторы. |
-| 205 | Ограничение | Ограничение количества площадок и зданий из SPS001 не назначено всем схемам. Для жилого примера проверяйте ожидаемое дерево по заданию. |
+| 205 | Сверено | В [SPS001 v2, Background и Agreement141-142](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/SPS/SPS001_Basic-spatial-structure-for-buildings.feature) одновременно заданы IFC2X3 и CoordinationView_V2.0. В этом профиле допустимы ноль или одна IfcSite и нужно хотя бы одно IfcBuilding. При наличии участка проверьте назначение здания участку, при отсутствии - проекту. Два участка не проходят это правило. На IFC4X3_ADD2 автоматически его не распространяйте. |
 | 206 | Данные объекта | Для SPS002 выпишите допустимые пары родителей и потомков именно для выбранного представления. Найдите этаж без здания и циклы. |
 | 207 | Уточнение | Не считайте обычное размещение ObjectPlacement конфликтом с пространственным включением. Уточните, о какой связи позиционирования говорит версия правила SPS004. |
 | 208 | Уточнение | При USERDEFINED проверьте значение ObjectType или ElementType по схеме класса. NOTDEFINED и пустая строка имеют разный смысл. |
@@ -55,7 +55,7 @@
 | 211 | Уточнение | Для искажённой геометрии проверьте планарность, замыкание и самопересечение. Сохраните номер грани и способ воспроизведения. |
 | 212 | Замена | Разделите устаревание, удаление из схемы и запрет договором. Не отбрасывайте все классы из исторического списка при импорте. |
 | 213 | Уточнение | Для Pset и Qto используйте определение выбранного выпуска. Договорное поле с отдельным именем не подменяет стандартное свойство. |
-| 214 | Ограничение | Не признавайте монолитную геометрию лестницы ошибкой только по BLT003. Установите, требуется ли разложение, затем проверьте типы частей. |
+| 214 | Уточнение | [BLT003 v2](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/rules/BLT/BLT003_Stair-decomposition.feature) помечено industry-practice. В [таблице состава](https://github.com/buildingSMART/ifc-gherkin-rules/blob/ce6f7087902f4cdef8251a60a8bf734095044773/features/resources/stair_CompositionTable.csv) перечислены IfcStairFlight, IfcSlab и IfcRailing. В [контрольных файлах](https://github.com/buildingSMART/ifc-gherkin-rules/tree/ce6f7087902f4cdef8251a60a8bf734095044773/test/files/BLT/blt003) есть положительный случай без частей и отрицательный с IfcBeam. Проверяйте состав при наличии разложения. Обязательность отдельных маршей установите по заданию. |
 | 215 | Уточнение | Отдельно считайте объекты без количеств и объекты с неверным именем или типом величины. Приведите к одной единице. |
 
 ### Строки 437-447
@@ -64,7 +64,7 @@
 
 | Строка | Решение | Как применить результат |
 |---:|---|---|
-| 446 | Ограничение | Для сложных и ссылочных свойств установите возможности используемой версии IDS и приёмника. Передайте непокрытые проверки в отдельный протокол. |
+| 446 | Сверено | В [тестах IDS 1.0 для свойств](https://github.com/buildingSMART/IDS/tree/1effec6f419798ce09617416d258a35bdc58320a/Documentation/testcases/property) для IfcComplexProperty и IfcPropertyReferenceValue есть отрицательные примеры неподдерживаемых представлений. Проверьте сложное свойство по структуре вложенных полей, а ссылку по цели и её типу отдельно от отчёта IDS. Поддержку конкретным приёмником фиксируйте по контрольной передаче. [Проверка 100](limits.md#проверка-100). |
 
 ### Строки 543-558
 

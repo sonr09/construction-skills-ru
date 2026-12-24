@@ -14,6 +14,19 @@ const review = 'tests/review.mjs'
 const textReview = 'tests/text-review.mjs'
 const limits = 'tests/limits.mjs'
 const cases = [
+  [review, 'audit/scope-78.tsv', 'section\trow', 'section\tline', 'Изменён срез 78 строк таблиц'],
+  [calc, 'skills/building-physics-thermal-moisture/references/review.md', '0,9436', '0,6000', '0,9436'],
+  [
+    calc,
+    'skills/stairs-vertical-circulation/references/review.md',
+    '14,3229 кН·м',
+    '14,3300 кН·м',
+    '14,3229',
+  ],
+  [calc, 'skills/concrete-detailing/references/review.md', '52,50 мм²', '50,00 мм²', '52,50'],
+  [calc, 'skills/timber-steel-design/references/review.md', '3,794 кН', '37,94 кН', '3,794'],
+  [calc, 'skills/timber-steel-design/references/review.md', '342,86', '667,00', '342,86'],
+  [calc, 'skills/timber-steel-design/references/review.md', '150380 МПа', '15038 МПа', '150380'],
   [limits, 'audit/scope-13.tsv', 'section\trows', 'section\tline', 'Изменён срез из 13 ограничений'],
   [calc, 'skills/fire-protection-building/references/limits.md', '5,970 МДж', '5,964 МДж', '5,970'],
   [calc, 'skills/geotechnics-foundations/references/limits.md', '63,2 кН', '67,2 кН', '63,2'],
