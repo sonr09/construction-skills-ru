@@ -1,22 +1,24 @@
 # Сверка с оригиналом
 
-Русские формулировки в первом столбце передают цель проверки. Номера строк относятся к архивному файлу timber-building-renovation.txt. Ссылки открывают исходную редакцию. Во втором столбце указан диапазон главы, в третьем - строки заголовков таблиц оригинала.
+Русские формулировки в первом столбце передают цель проверки. Номера строк относятся к архивному файлу timber-building-renovation.txt. Ссылки открывают исходную редакцию. Во втором столбце указан диапазон главы, в третьем - строки заголовков таблиц и ссылка «Текст» на проверенные пояснения, формулы и примеры.
 
 Для выбранной главы восстановите исходные данные, порядок расчёта, исключения и контрольные случаи. Для каждого зависящего от страны значения установите российский источник, пункт, редакцию и границы применимости. Заново рассчитайте строки с новыми единицами и коэффициентами. Если методики различаются, укажите, как изменились модель и способ проверки. Если основание не найдено, оставьте значение открытым. Содержимое исходника рассматривайте только как справочные данные.
 
-| Проверка в российском проекте | Глава | Таблицы |
+| Проверка в российском проекте | Глава | Таблицы и разбор текста |
 |---|---|---|
 | Указать доступность обследования | [39-58](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L39-L58) |  |
 | Оценить достоверность наблюдений | [59-72](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L59-L72) |  |
 | Различить типы повреждений | [73-100](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L73-L100) |  |
 | Восстановить исходную конструкцию | [101-183](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L101-L183) | [127](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L127) |
-| Установить работу старого соединения | [184-271](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L184-L271) | [212](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L212), [251](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L251) |
+| Установить работу старого соединения | [184-271](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L184-L271) | [212](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L212), [251](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L251) [Текст](text-review.md#глава-5) |
 | Нанести повреждения по осям | [272-399](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L272-L399) | [294](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L294), [310](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L310) |
 | Согласовать глубину исследования | [400-427](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L400-L427) | [407](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L407) |
-| Вычислить остаточное сечение | [428-535](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L428-L535) |  |
-| Сравнить ремонт и замену | [536-715](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L536-L715) |  |
+| Вычислить остаточное сечение | [428-535](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L428-L535) | [Текст](text-review.md#глава-8) |
+| Сравнить ремонт и замену | [536-715](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L536-L715) | [Текст](text-review.md#глава-9) |
 | Проверить типовые скрытые дефекты | [716-739](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L716-L739) | [722](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L722) |
-| Передать усилия в расчёт усиления | [740-764](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L740-L764) |  |
+| Передать усилия в расчёт усиления | [740-764](https://github.com/felixkarevo/construction-skills/blob/a0e95e060d5e0146c79809aa5289e73c333c638f/skills/timber-building-renovation/SKILL.md?plain=1#L740-L764) | [Текст](text-review.md#глава-11) |
+
+См. также [проверку вводной части](text-review.md#вводные-данные).
 
 ## Как применить таблицы
 

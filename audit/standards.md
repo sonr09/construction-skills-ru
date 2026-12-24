@@ -114,6 +114,12 @@
 
 Проверка карточки не подтверждает каждую строку документа. Отдельного заключения о полноте всех поправок, о соответствии конкретного здания или об обязательности всего списка нет.
 
+## Дополнения к проверке пояснений
+
+На 24.12.2026 для [электрической цепи](../skills/electrical-installations/references/text-review.md#электрическая-цепь-в-ifc) проверены классы и отношения в документации buildingSMART. В [описании IfcDistributionCircuit](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcDistributionCircuit.htm) указаны «IfcDistributionCircuit» и «IfcRelAssignsToGroup». Для [IDS](../skills/ifc-model-validation/references/text-review.md#версия-спецификации-и-версия-модели) отдельно указан статус источника схемы. Для [стены](../skills/masonry-construction/references/text-review.md#как-передать-несущую-функцию-стены) разграничены тип и признак несущей функции.
+
+В [расчёте перемычки](../skills/openings-windows-doors/references/text-review.md#перемычка-и-равнодействующая) исходная геометрия клина служит для проверки равновесия. Это не нормативная схема армирования. Для российской ветви отдельно указан п. 9.53 СП 15 и его примечания. Аналогично, [контрольные температуры в печи](../skills/fire-protection-building/references/text-review.md#четыре-точки-стандартного-нагрева) не подтверждают огнестойкость конкретного узла.
+
 ## Порядок обновления
 
 1. Установите дату события, территорию и назначение объекта.

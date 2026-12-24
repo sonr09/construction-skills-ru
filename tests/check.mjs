@@ -151,7 +151,10 @@ for (const f of [
   const st = lstatSync(local(f))
   if (st.isDirectory()) continue
   if (f.startsWith('skills/'))
-    assert.match(f, /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|house|house-02))\.md$/)
+    assert.match(
+      f,
+      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|house|house-02))\.md$/,
+    )
   if (f.endsWith('.md')) checkDoc(f, !f.startsWith('audit/') && !f.startsWith('tests/'))
 }
 for (const f of all('archive')) {
@@ -161,7 +164,12 @@ for (const f of all('archive')) {
 }
 for (const id of skills) {
   const s = read('skills/' + id + '/SKILL.md')
-  assert(s.startsWith('---\nname: ' + id + '\ndescription: ') && s.includes(guard), id)
+  assert(
+    s.startsWith('---\nname: ' + id + '\ndescription: ') &&
+      s.includes(guard) &&
+      s.includes('(references/text-review.md)'),
+    id,
+  )
   assert(!/\b(?:FreeCAD|IfcOpenShell|MCP)\b/.test(s), id)
 }
 const register = read('audit/standards.md')

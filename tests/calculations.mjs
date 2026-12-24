@@ -487,4 +487,120 @@ assert(sample && validIfcId(sample))
 for (const bad of ['4' + sample.slice(1), sample.slice(0, -1) + '-', sample.slice(1)])
   assert(!validIfcId(bad))
 
+// Сверка вне таблиц. Сначала найдите конкретный фрагмент, затем проверьте число
+// с точностью, с которой оно напечатано. Номер строки относится к архиву.
+function example(id, key) {
+  group = id + '/text-review: ' + key
+  const lines = doc(id + '/references/text-review.md').split('\n')
+  const line = lines.find((l) =>
+    typeof key === 'number'
+      ? l.startsWith('| ') && l.split('|')[1].trim().split(', ').includes(String(key))
+      : l.includes(key),
+  )
+  assert(line, group)
+  return (value, digits = 0) => printed(line, value, digits)
+}
+const sound = 'building-acoustics'
+example(sound, 'Без запаса')(71.4 + 1.5 - 47, 1)
+example(sound, 'Без запаса')(71.4 + 1.5 - (47 - 3), 1)
+const curve = example(sound, 'Для исходной эмпирической зависимости')
+curve(13 * Math.log10(80) - 14.2 * Math.log10(25) + 20.8, 2)
+curve(10 ** ((13 * Math.log10(69) + 20.8 - 30) / 14.2), 2)
+example(sound, 'Для акустического опыта')(0.6 / 19.1, 5)
+example(sound, 102)(344 / 1000, 3)
+example(sound, 879)((17 / 344) * 1e3, 1)
+const steelGrid = rows(
+  doc('building-materials/references/text-review.md'),
+  'd, мм | 6 | 8',
+  1,
+)[0].slice(1)
+assert.equal(steelGrid.length, 8)
+for (const [i, d] of [6, 8, 10, 12, 14, 16, 20, 25].entries())
+  eq((Math.PI * d * d * 10) / (4 * 150), steelGrid[i], 0.005)
+const services = 'building-services-tga'
+const hot = example(services, 'При подаче 35 °C')
+hot((35 + 28) / 2, 1)
+hot(35 - 28)
+hot((35 + 28) / 2 - 20, 1)
+hot((3500 * 3600) / 4180 / 7, 2)
+hot((15 - 8) / Math.log(15 / 8), 2)
+const concrete = 'concrete-detailing'
+const cooling = example(concrete, 'Для 12-метровой стены')
+const strain = 17 * 12e-6
+cooling(strain, 6)
+cooling(strain * 1000, 3)
+cooling(strain * 12000, 3)
+example(concrete, 'При свободном равномерном')(34000 * strain, 3)
+example(concrete, 'Если зазор')(500 - 30 - 8 - 8 - (30 + 16) / 2)
+const electrical = 'electrical-installations'
+example(electrical, 'Для проверки знака')(1 - 0.0037 * (-10 - 25), 4)
+example(electrical, 'В примере освещения')((2 * 10 * 45) / 56 / 1.5, 3)
+example(electrical, 'В примере освещения')(((2 * 10 * 45) / 56 / 1.5 / 230) * 100, 2)
+const oldColumn = 'existing-structures-retrofit'
+for (const d of [16, 20]) example(oldColumn, 'В исходном примере одновременно')(Math.PI * d * d, 2)
+example(oldColumn, 'В исходном примере одновременно')(((20 / 16) ** 2 - 1) * 100, 2)
+const col = example(oldColumn, 'В промежуточной формуле')
+col(2058 / 1844, 3)
+col(2058 - 1844)
+col(1.08 * 1844, 2)
+const furnace = rows(doc('fire-protection-building/references/text-review.md'), 'Время, мин | 30', 1)[0]
+for (const [i, t] of [30, 60, 90, 120].entries())
+  eq(20 + 345 * Math.log10(8 * t + 1), furnace[i + 1], 0.5)
+const foundationDoc = 'geotechnics-foundations'
+const depth = example(foundationDoc, 'На глубине z = 3 м')
+const extra = (131 * 0.8) / 3.8
+depth(extra, 2)
+depth((extra / 76) * 100, 1)
+const plate = example(foundationDoc, 'Если 22 стержня')
+const A22 = (22 * Math.PI * 12 ** 2) / 4
+plate(A22, 2)
+plate(A22 / 240, 2)
+plate(21.4 - A22 / 240, 2)
+plate(21.4 * 2.4, 2)
+const model = example('ifc-bim-authoring', 'Габарит стены')
+model(10 * 0.335 * 2.75, 4)
+model(1.26 * 1.385 * 0.335, 7)
+model((10 * 2.75 - 1.26 * 1.385) * 0.335, 7)
+const windowDoc = 'openings-windows-doors'
+const wedge = example(windowDoc, 'При коэффициенте площади клина')
+const length = 1.5,
+  weight = 0.433 * length ** 2 * 0.24 * 14
+wedge(weight, 5)
+wedge(weight / length, 5)
+wedge(weight - 1.26 * length, 5)
+const momentCheck = example(windowDoc, 'реакции по W/2')
+momentCheck(weight / 2, 5)
+momentCheck((weight * length) / 6, 5)
+momentCheck((weight * length) / 8, 5)
+momentCheck(100 * (1 - 6 / 8))
+const sa = 'structural-analysis'
+const units = example(sa, 'Для прямоугольной полосы')
+units((0.085 * 100 * 19 * 17) / 435, 2)
+units((0.085 * 100 * 19 * 17) / 43.5, 2)
+for (const area of [670, 770]) example(sa, 'две сетки по 335')(36.86e6 / (area * 171), 2)
+const perimeter = example(sa, 'в исходной закруглённой модели')
+perimeter(2 * (0.24 + 0.4) + Math.PI, 4)
+perimeter(0.24 * 0.4 + 0.24 + 0.4 + Math.PI / 4, 4)
+const wallCheck = example(sa, 'Для простенка длиной')
+const lc = 3 * (1 - 0.604)
+wallCheck(lc, 3)
+wallCheck((2 * 73.5) / 0.24 / lc, 2)
+wallCheck(1.59 * 0.104 * 240 * 1.128, 2)
+wallCheck((1.59 * 0.104 * 240) / 1.128, 2)
+example(sa, 'Для сплошного круглого')((0.25 / 0.2 - 1) * 100)
+const pressure = example('structural-systems', 'При условной нагрузке сверху')
+pressure(1950 / 2.8 ** 2, 2)
+pressure(1950 / 2.8 ** 2 + 0.6 * 25, 2)
+const washer = example('timber-building-renovation', 'площадь контакта нельзя')
+const ringArea = (Math.PI * (56 ** 2 - 17.5 ** 2)) / 4
+washer(ringArea, 2)
+washer(10120 / ringArea, 2)
+const metal = 'timber-steel-design'
+const brackets = example(metal, 'Для исходных усилий')
+const x = (2 * 287.5) / 476.3
+brackets(x ** 2 - 1, 4)
+brackets((x - 1) ** 2, 5)
+example(metal, 'Для значения ψ')(8.2 - 1.05 * 0.2, 2)
+example(metal, 'относительной гибкости 1')((1 + 0.21 * 0.8 + 0.75) / 2, 3)
+
 console.log('Числовых проверок: ' + tested)

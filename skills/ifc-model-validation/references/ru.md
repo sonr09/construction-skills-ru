@@ -38,6 +38,8 @@
 
 ## Кратность в IDS
 
+Отдельно проверьте [допустимые коды версии в IDS](text-review.md#версия-спецификации-и-версия-модели). Название пункта меню экспорта не обязательно является допустимым значением атрибута.
+
 Согласуйте версию IFC и спецификации IDS. Сначала проверьте саму схему модели. Для согласованных правил отдельно фиксируйте кратность применимости и обязательность свойства. В документации IDS у запрета выборки стоит «requirements are ignored». Проверка запрещённого типа объектов отличается от запрета свойства у допустимого объекта. [buildingSMART, Cardinality of applicability и Cardinality of requirements](https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/specifications.md) · [Схема IDS 1.0](https://github.com/buildingSMART/Standards-builds/blob/main/IDS/1.0/ids.xsd)
 
 | minOccurs | maxOccurs | В выборке 0 | Если есть подходящие объекты |

@@ -11,7 +11,45 @@ const copy = mkdtempSync(join(tmpdir(), 'construction-ru-test-'))
 const check = 'tests/check.mjs'
 const calc = 'tests/calculations.mjs'
 const review = 'tests/review.mjs'
+const textReview = 'tests/text-review.mjs'
 const cases = [
+  [textReview, 'audit/scope-2358.tsv', 'section\tline', 'section\trow', 'Изменена выборка вне таблиц'],
+  [
+    textReview,
+    'skills/building-acoustics/references/text-review.md',
+    '| 105, 106 |',
+    '| 105 |',
+    'Нет решения вне таблиц',
+  ],
+  [
+    textReview,
+    'skills/building-acoustics/references/text-review.md',
+    '| 105, 106 |',
+    '| 105, 105, 106 |',
+    'Повтор или нарушение порядка',
+  ],
+  [
+    calc,
+    'skills/geotechnics-foundations/references/text-review.md',
+    '10,37 см²/м',
+    '24,88 см²/м',
+    '10,37',
+  ],
+  [
+    calc,
+    'skills/openings-windows-doors/references/text-review.md',
+    '2,18232 кН/м',
+    '1,26 кН/м',
+    '2,18232',
+  ],
+  [
+    calc,
+    'skills/concrete-detailing/references/text-review.md',
+    '0,204 мм на метр',
+    '2,04 мм на метр',
+    '0,204',
+  ],
+  [calc, 'skills/electrical-installations/references/text-review.md', '1,1295', '0,8705', '1,1295'],
   [review, 'audit/scope-713.tsv', 'section\trow', 'section\tline', 'Изменена исходная выборка'],
   [
     review,
@@ -69,7 +107,7 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc, review]) {
+  for (const script of [check, calc, review, textReview]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
     assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)

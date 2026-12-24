@@ -15,6 +15,8 @@
 
 ## Проём и заполнение
 
+Для контроля геометрии сравните [независимый обмер выреза](text-review.md#независимый-обмер-окна-и-стены) с изменением объёма стены. Не заменяйте объём выреза объёмом материала рамы.
+
 Свяжите стену с IfcOpeningElement через IfcRelVoidsElement, а проём с окном через IfcRelFillsElement. В IFC 4.3 для самого проёма существенно «ContainedInStructure shall be NIL». Пространственный контейнер стены проверяйте отдельно. Для пустого проёма не создавайте фиктивное окно. Если в геометрии вырез уже учтён, проверьте поведение приёмника и повторное вычитание. [IfcOpeningElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOpeningElement.htm) · [IfcRelFillsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelFillsElement.htm)
 
 Контрольная стена 6 × 3 × 0,3 м и проём 1,2 × 1,5 м. Без других подрезок и пересечений получаем:
