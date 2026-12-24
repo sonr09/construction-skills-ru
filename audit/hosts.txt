@@ -20,6 +20,7 @@ rags.ru
 ru-bezh.ru
 ru.wikisource.org
 steel-development.ru
+steelconstruction.info
 sudact.ru
 terramaris.ru
 tiflocentre.ru
@@ -29,6 +30,7 @@ www.consultant.ru
 www.elec.ru
 www.facade.ru
 www.frcds.ru
+www.is-argebau.de
 www.kontur-extern.ru
 www.mos.ru
 www.teo.ru

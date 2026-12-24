@@ -621,7 +621,8 @@ function limit(i, n, digits = 0) {
     .split('\n### ')[0]
     .trim()
     .split('\n\n')
-    .at(-1)
+    .slice(2)
+    .join('\n')
     .replace(/https:\/\/\S+/g, '')
     .replaceAll('−', '-')
   printed(body, n, digits)
@@ -816,6 +817,206 @@ function limit(i, n, digits = 0) {
   limit(204, (0.87 * Math.sqrt(120 ** 2 - 120 * 40 + 40 ** 2 + 3 * 60 ** 2)) / 240, 4)
   limit(206, 240 / Math.ceil(240 / 50))
   limit(207, 4 * 2 * bend, 3)
+}
+
+// Повторная проверка 13 случаев. Сверяем результаты в пределах их номеров.
+{
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length
+  const length = mean([0.078, 0.08, 0.082, 0.08])
+  limit(52, length / 0.25, 2)
+  const delta = mean([0.39, 0.41, 0.43]) - mean([0.31, 0.32, 0.33])
+  limit(52, delta, 2)
+  limit(52, delta * 8, 2)
+  const restrained = 30 / (30 + 200 * 0.015)
+  limit(52, restrained, 4)
+  limit(52, 100 * (1 - restrained), 2)
+  const residual = (F, k) => (3 * F * 500 * k) / (2 * 150 * 125 ** 2)
+  limit(55, residual(16000, 0.4), 3)
+  limit(55, residual(12000, 0.34), 4)
+  const samples = [1.8, 1.9, 2, 2, 2.1, 2.2],
+    avg = mean(samples)
+  const sd = Math.sqrt(samples.reduce((sum, y) => sum + (y - avg) ** 2, 0) / (samples.length - 1))
+  limit(55, sd, 4)
+  limit(55, avg * (1 - (1.64 * sd) / avg), 3)
+  const flow = (83 - 35) / 0.6
+  limit(76, flow / 0.4 / 1000, 2)
+  limit(76, flow * 0.15)
+  limit(76, (60000 / (2 * 100 * 100)) * (1 + 100 ** 2 / 100 ** 2), 2)
+  limit(80, 48000 / (100 * 3))
+  limit(80, 48000 / (100 * 600), 2)
+  limit(80, 48000 / (100 * 150), 2)
+  const anchor = (Q) => Q > (120 * 2) / 3
+  eq(+anchor(82), 1)
+  eq(+anchor(80), 0)
+  limit(80, 100 / (1 + 3))
+  limit(80, (100 * 3) / (1 + 3))
+  const noncombustible = (rise, loss, duration) => rise <= 50 && loss <= 50 && duration <= 10
+  eq(+noncombustible(50, 50, 10), 1)
+  eq(+noncombustible(48, 49, 11), 0)
+  const times = []
+  for (let t = 300; t <= 900; t += 3) times.push(t)
+  limit(82, times.length)
+  const power = times.map((t) => (t === 300 ? 0 : t === 600 ? -2 : 10))
+  limit(82, (3 * power.reduce((sum, v) => sum + Math.max(0, v), 0)) / 1000, 3)
+  const factor = (depth) => (depth < 4 ? 0.6 : 0.8)
+  eq(factor(3.999), 0.6)
+  eq(factor(4), 0.8)
+  limit(93, factor(4) * Math.PI * 0.2 * 0.9 * (20 * 2 + 30 * 2), 2)
+  limit(93, factor(4) * Math.min(82, 79, 85), 1)
+  limit(118, (120 + 110) / (105 + 95), 2)
+  limit(118, (85 + 110) / (105 + 95), 3)
+  limit(118, Math.min(400, 12 * 20, 400 / 2))
+  limit(118, Math.min(1.5 * 400, 3200 / 4))
+  // Упрощённое равновесие клина. Ниже только пример с заданной горизонтальной проекцией.
+  const rad = Math.PI / 180
+  const wedge = (ah, av) => {
+    let peak = 0,
+      angle = 0
+    for (let i = 30000; i < 90000; i++) {
+      const theta = (i * rad) / 1000
+      const weight = (18 * 3 ** 2) / (2 * Math.tan(theta))
+      const p = weight * ((1 + av / 9.81) * Math.tan(theta - 30 * rad) + ah / 9.81)
+      if (p > peak) {
+        peak = p
+        angle = i / 1000
+      }
+    }
+    return { peak, angle }
+  }
+  const base = wedge(0, 0),
+    ah = 1 * 0.25 * 2,
+    av = ah * Math.tan(30 * rad),
+    dyn = wedge(ah, 0)
+  eq(base.peak, ((18 * 9) / 2) * Math.tan(30 * rad) ** 2)
+  limit(120, base.peak, 2)
+  limit(120, dyn.peak, 2)
+  limit(120, dyn.angle, 2)
+  limit(120, dyn.peak - base.peak, 2)
+  limit(120, av, 3)
+  for (const direction of [1, -1]) limit(120, wedge(ah, direction * av).peak, 2)
+  for (const [force, side] of [
+    [20, 0.2],
+    [60, 0.3],
+  ]) {
+    const q = force * 1.2 * 1.4
+    limit(124, q, 1)
+    limit(124, q / (side * side))
+  }
+  const N = (Math.PI ** 2 * 21000 * 604) / 450 ** 2
+  const rigidity = (G) => 125900 / 604 + (G * 20.1) / N
+  const moment = (zg) =>
+    (1.127 * N * (Math.sqrt(rigidity(8077) + (0.454 * zg) ** 2) - 0.454 * zg)) / 100
+  limit(152, N, 2)
+  limit(152, rigidity(8100), 4)
+  limit(152, rigidity(8077), 4)
+  limit(152, moment(0), 2)
+  limit(152, moment(15), 2)
+  const a = 3.1255,
+    b = 0.7776,
+    c = 3.0248,
+    det = a * c - b * b
+  limit(157, det, 8)
+  limit(157, (132.11 * c - 168.64 * b) / det, 5)
+  limit(157, (168.64 * a - 132.11 * b) / det, 5)
+  const bound =
+    (a + 0.00005) * (30.45 + 0.005) + (b + 0.00005) * (47.93 + 0.005) - (a * 30.45 + b * 47.93) + 0.005
+  limit(157, bound, 6)
+  assert(Math.abs(a * 30.45 + b * 47.93 - 132.11) > bound)
+  limit(157, 94.12 / (0.713 * 10), 4)
+  limit(203, (2240 * 100) / (7237 * 35.5), 3)
+  limit(203, (1924 * 100) / (7237 * 35.5), 5)
+  limit(203, 0.064 * (2 - 0.064), 6)
+  limit(203, 70.48 / (1 + 0.064), 2)
+  const hef = 1000,
+    tw = 8,
+    panel = 1200,
+    r = 0.25
+  const unit = hef * tw ** 3
+  limit(203, ((1.5 - (0.4 * panel) / hef) * panel ** 2 * tw ** 3) / hef, 1)
+  for (const k of [1.5, 8.5, 3]) limit(203, k * unit)
+  const l2 = (h) => ((h / tw) ** 2 * 240) / 206000
+  const critical = (h) => (10.3 * (1 + 0.76 * (h / panel) ** 2) * 139.2) / l2(h)
+  const s1 = (4.76 * 240) / ((1 - r) * l2(250)),
+    s2 = (5.43 * 240) / ((0.5 - r) ** 2 * l2(750))
+  for (const n of [s1, s2, critical(250), critical(750)]) limit(203, n, 2)
+  limit(203, 120 / s1 + (55 / critical(250)) ** 2, 4)
+  limit(203, Math.hypot((120 * (1 - 2 * r)) / s2, 55 / critical(750)), 4)
+}
+
+// Только числовые входы из двух наборов IDS. Точные десятичные сравнения без округления в Number.
+{
+  group = 'IDS / 101'
+  const scale = 10n ** 18n
+  function decimal(s) {
+    assert(/^-?\d+\.\d{0,18}$/.test(s))
+    const [whole, fraction] = s.split('.')
+    return BigInt(whole + fraction.padEnd(18, '0'))
+  }
+  const abs = (n) => (n < 0n ? -n : n)
+  // Эталон, четыре точки рабочей ветки по возрастанию, первая точка выпуска 1.0.
+  const series = [
+    ['100000.', '99999.8999989', '99999.899999', '100000.100001', '100000.1000011', '99999.8999989'],
+    [
+      '-1000000.',
+      '-1000001.0000011',
+      '-1000001.0000010000',
+      '-999998.999999',
+      '-999998.9999989',
+      '-1000001.00000100001',
+    ],
+    [
+      '-0.0000001',
+      '-0.00000110000011',
+      '-0.0000011000001',
+      '0.0000009000001',
+      '0.00000090000011',
+      '-0.00000110000011',
+    ],
+    ['-1.', '-1.00000200001', '-1.0000020000', '-0.999998', '-0.9999979', '-1.00000200001'],
+    ['1.', '0.9999979', '0.999998', '1.000002', '1.0000021', '0.9999979'],
+    [
+      '0.0000001',
+      '-0.00000090000011',
+      '-0.0000009000001',
+      '0.0000011000001',
+      '0.00000110000011',
+      '-0.00000090000011',
+    ],
+    ['0.', '-0.0000011', '-0.000001', '0.000001', '0.0000011', '-0.0000011'],
+  ]
+  for (const release of [true, false]) {
+    let strict = 0,
+      inclusive = 0
+    for (const [target, lo, lower, upper, hi, old] of series) {
+      const v = decimal(target)
+      const sample = [release ? old : lo, lower, upper, hi]
+      for (const [idx, raw] of sample.entries()) {
+        const difference = abs(decimal(raw) - v) * 1000000n - abs(v) - scale
+        const expected = idx === 1 || idx === 2
+        if (difference < 0n === expected) strict++
+        if (difference <= 0n === expected) inclusive++
+        eq(Number(difference <= 0n), Number(expected))
+      }
+    }
+    limit(101, strict)
+    limit(101, inclusive)
+    eq(strict, 14)
+    eq(inclusive, 28)
+  }
+  // Рабочая ветка. В выпуске 1.0 не нормализуем повреждённые записи диапазонов.
+  for (const [op, fail, pass] of [
+    [(x) => x > 0n, '0.000000', '0.0000001'],
+    [(x) => x >= 0n, '-0.0000001', '0.000000'],
+    [(x) => x < 0n, '0.000000', '-0.0000001'],
+    [(x) => x <= 0n, '0.00000001', '0.000000'],
+  ]) {
+    eq(+op(decimal(fail)), 0)
+    eq(+op(decimal(pass)), 1)
+  }
+  const v1 = '-1000001.0000010000',
+    v2 = '-1000001.00000100001'
+  assert(decimal(v1) !== decimal(v2))
+  eq(Number(v1), Number(v2), 0)
 }
 
 console.log('Числовых проверок: ' + tested)

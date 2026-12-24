@@ -80,6 +80,29 @@ assert.equal(
   open.length,
   'Есть ограничения вне среза',
 )
+// Изменение решения сохраняет номер и исходные строки. Прежняя формулировка нужна для сравнения.
+const prior = read('audit/scope-13.tsv')
+assert.equal(
+  createHash('sha256').update(prior).digest('hex'),
+  '36eefba7d7d7400dc0955216dafaf4b41e55b074b813f6adb8ec7a510dda8eb3',
+  'Изменён срез из 13 ограничений',
+)
+const followUp = prior
+  .trimEnd()
+  .split('\n')
+  .slice(1)
+  .map((row) => {
+    const [n, id, numbers, previous] = row.split('\t')
+    const entry = entries.find((e) => e.n === n)
+    assert(
+      entry && entry.id === id && entry.numbers === numbers && previous && entry.summary !== previous,
+      'Нет пересмотра ' + n,
+    )
+    return { ...entry, previous }
+  })
+assert.equal(new Set(followUp.map((e) => e.n)).size, 13)
+assert.equal(lines(followUp), 28)
+const countFor = (status) => followUp.filter((e) => e.status === status).length
 const counts = (items) => items.length + ' | ' + lines(items)
 const report = [
   '# Повторная проверка 208 ограничений',
@@ -98,6 +121,25 @@ const report = [
   '|---|---:|---:|',
   ...buckets.filter((b) => b.length).map((b) => '| ' + b[0].status + ' | ' + counts(b) + ' |'),
   '| Итого | ' + counts(entries) + ' |',
+  '',
+  '## Дополнительная проверка 13 случаев',
+  '',
+  'На этапе [21281cd](https://github.com/sonr09/construction-skills-ru/tree/21281cd63439f83ea01c9173e793e7eb18db5f51) остались [13 ограничений по 28 строкам](scope-13.tsv). Они входят в общую ведомость выше. Второй поиск дал следующие результаты.',
+  '',
+  '| Номер и метод | Решение | Что установлено |',
+  '|---|---|---|',
+  ...followUp.map(
+    (e) =>
+      '| [' + e.n + ' · ' + e.title + '](../' + e.ref + ') | ' + e.status + ' | ' + e.summary + ' |',
+  ),
+  '',
+  'В этой группе замен и уточнений ' +
+    (countFor('Замена') + countFor('Уточнение') + countFor('Сверено')) +
+    ', случаев с запросом данных объекта ' +
+    countFor('Данные объекта') +
+    ', неподтверждённых случаев ' +
+    countFor('Ограничение') +
+    '. Частичный расчёт помогает проверить отдельный шаг, но не подтверждает недостающую зависимость. [Источники и границы](standards.md#дополнительная-проверка-13-случаев).',
   '',
   '## С чего начать проверку проекта',
   '',
@@ -147,30 +189,31 @@ if (process.argv.includes('--update')) {
   writeFileSync(dest, out)
 } else {
   assert.equal(read('audit/limits.md'), out, 'Сводка ограничений устарела')
-  if (process.argv.includes('--tsv')) {
+  const onlyFollowUp = process.argv.includes('--tsv-13')
+  if (process.argv.includes('--tsv') || onlyFollowUp) {
     const records = [
       [
         'Номер',
         'Раздел',
         'Оригинал',
         'Строки',
-        'Исходное ограничение',
+        onlyFollowUp ? 'Ограничение на этапе 21281cd' : 'Исходное ограничение',
         'Тема',
         'Решение',
         'Вывод',
         'Метод и условия',
         'Путь к проверке',
       ],
-      ...entries.map((e) => [
+      ...(onlyFollowUp ? followUp : entries).map((e) => [
         e.n,
         e.name,
         e.src,
         e.numbers,
-        e.issue,
+        e.previous ?? e.issue,
         e.title,
         e.status,
         e.summary,
-        e.method,
+        e.method.replace(/\n+/g, ' '),
         e.ref,
       ]),
     ]

@@ -14,6 +14,12 @@ const review = 'tests/review.mjs'
 const textReview = 'tests/text-review.mjs'
 const limits = 'tests/limits.mjs'
 const cases = [
+  [limits, 'audit/scope-13.tsv', 'section\trows', 'section\tline', 'Изменён срез из 13 ограничений'],
+  [calc, 'skills/fire-protection-building/references/limits.md', '5,970 МДж', '5,964 МДж', '5,970'],
+  [calc, 'skills/geotechnics-foundations/references/limits.md', '63,2 кН', '67,2 кН', '63,2'],
+  [calc, 'skills/structural-analysis/references/limits.md', '151,21 кН·м', '111,04 кН·м', '151,21'],
+  [calc, 'skills/seismic-design/references/limits.md', '29,49 кН/м', '54,49 кН/м', '29,49'],
+  [calc, 'skills/timber-steel-design/references/limits.md', '0,3043', '0,064', '0,3043'],
   [limits, 'audit/scope-208.tsv', 'section\trows', 'section\tline', 'Изменён срез ограничений'],
   [
     limits,
