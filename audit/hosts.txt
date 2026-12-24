@@ -9,7 +9,6 @@ gaprojekt.com
 github.com
 gostassistent.ru
 gostguru.com
-ifc43-docs.standards.buildingsmart.org
 kmdrus.ru
 komplid.ru
 matest.ru
@@ -22,6 +21,7 @@ rags.ru
 ru-bezh.ru
 ru.wikisource.org
 sections.arcelormittal.com
+standards.buildingsmart.org
 steel-development.ru
 steelconstruction.info
 sudact.ru

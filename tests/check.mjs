@@ -153,7 +153,7 @@ for (const f of [
   if (f.startsWith('skills/'))
     assert.match(
       f,
-      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|inputs|house|house-02))\.md$/,
+      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|inputs|handoffs|house|house-02))\.md$/,
     )
   if (f.endsWith('.md')) checkDoc(f, !f.startsWith('audit/') && !f.startsWith('tests/'))
 }
@@ -178,8 +178,8 @@ const registered = [
     /^\| \[([^\]]+)\]\((https:\/\/protect\.gost\.ru\/\S+?)\) \| (\d\d\.\d\d\.\d{4}) \| (Действует|Заменен) \|/gm,
   ),
 ]
-assert.equal(registered.length, 101)
-assert.equal(new Set(registered.map((x) => x[2])).size, 101)
+assert.equal(registered.length, 103)
+assert.equal(new Set(registered.map((x) => x[2])).size, 103)
 assert.deepEqual(
   registered.filter((x) => x[4] === 'Заменен').map((x) => x[1]),
   ['ГОСТ Р 57795-2017'],

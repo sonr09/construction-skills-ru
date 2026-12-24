@@ -8,11 +8,11 @@
 
 ### Формат идентификатора и статус правил
 
-В [IfcGloballyUniqueId, IFC 4.3.2.0](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcGloballyUniqueId.htm) указан формат «fixed 22 character length string». Первый знак - цифра от 0 до 3. Остальные знаки выбираются из цифр, латинских букв обоих регистров, подчёркивания и знака доллара. Повтор корректной строки среди двух IfcRoot - отдельная ошибка, которую не обнаружит проверка длины.
+В [IfcGloballyUniqueId, IFC 4.3.2.0](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcGloballyUniqueId.htm) указан формат «fixed 22 character length string». Первый знак - цифра от 0 до 3. Остальные знаки выбираются из цифр, латинских букв обоих регистров, подчёркивания и знака доллара. Повтор корректной строки среди двух IfcRoot - отдельная ошибка, которую не обнаружит проверка длины.
 
 Контрольные пары. У строки `1xS3BCk291UvhgP2a6eflL` допустимая форма. После замены первой цифры на 4 длина сохранится, но формат нарушится. После замены последнего символа на дефис формат тоже нарушится.
 
-Коды PJS, SPS, GEM и другие ниже сохранены для чтения исходного протокола. Для SPS001, PJS003, IFC102, PSE001 и BLT003 сверены версии в репозитории buildingSMART. Состав правил в конкретной службе проверьте по её отчёту. Проверку объекта выполняйте по его схеме и договору. Например, различайте локальную привязку [IfcProduct](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcProduct.htm), включение в [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) и отношение [IfcRelPositions](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelPositions.htm).
+Коды PJS, SPS, GEM и другие ниже сохранены для чтения исходного протокола. Для SPS001, PJS003, IFC102, PSE001 и BLT003 сверены версии в репозитории buildingSMART. Состав правил в конкретной службе проверьте по её отчёту. Проверку объекта выполняйте по его схеме и договору. Например, различайте локальную привязку [IfcProduct](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcProduct.htm), включение в [IfcRelContainedInSpatialStructure](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) и отношение [IfcRelPositions](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelPositions.htm).
 
 ### Строки 71-77
 

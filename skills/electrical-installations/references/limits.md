@@ -44,7 +44,7 @@
 
 Проверены типы полей и исключено повторное умножение общей мощности.
 
-В [Pset_LightFixtureTypeCommon](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_LightFixtureTypeCommon.htm) NumberOfSources имеет тип IfcCountMeasure, TotalWattage тип IfcPowerMeasure. Если для светильника с двумя источниками уже указано 42 Вт на изделие, десять изделий дают 420 Вт, а не 840. Сверьте включение потерь драйвера с паспортом. Обязательность заполнения задайте в условиях передачи с учётом версии схемы.
+В [Pset_LightFixtureTypeCommon](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/Pset_LightFixtureTypeCommon.htm) NumberOfSources имеет тип IfcCountMeasure, TotalWattage тип IfcPowerMeasure. Если для светильника с двумя источниками уже указано 42 Вт на изделие, десять изделий дают 420 Вт, а не 840. Сверьте включение потерь драйвера с паспортом. Обязательность заполнения задайте в условиях передачи с учётом версии схемы.
 
 ### Проверка 069
 

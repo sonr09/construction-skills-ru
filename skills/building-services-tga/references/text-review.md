@@ -8,7 +8,7 @@
 
 При подаче 35 °C, обратке 28 °C и температуре воздуха 20 °C средняя температура воды 31,5 °C, охлаждение воды 7 К, средний арифметический напор 11,5 К. Для расхода подставляйте 7 К. При мощности контура 3500 Вт и теплоёмкости 4180 Дж/(кг·К) это 430,62 кг/ч. Для подбора прибора используйте температурный напор по его характеристике. Для логарифмического напора в этом примере (15 − 8)/ln(15/8) ≈ 11,14 К.
 
-При передаче IFC 4.3.2.0 различайте [IfcPipeSegment](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPipeSegment.htm) и [IfcPipeFitting](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPipeFitting.htm). Название IfcPipeFittingSegment из исходного текста не используйте как имя класса. Вырез в строительном элементе проверяйте отдельно от трубы.
+При передаче IFC 4.3.2.0 различайте [IfcPipeSegment](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcPipeSegment.htm) и [IfcPipeFitting](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcPipeFitting.htm). Название IfcPipeFittingSegment из исходного текста не используйте как имя класса. Вырез в строительном элементе проверяйте отдельно от трубы.
 
 ### Вводные данные
 

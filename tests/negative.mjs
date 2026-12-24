@@ -16,7 +16,66 @@ const limits = 'tests/limits.mjs'
 const inputs = 'tests/inputs.mjs'
 const acoustics = 'skills/building-acoustics/references/inputs.md'
 const link = '[Вне таблиц 237](text-review.md#глава-5)'
+const engineering = 'tests/engineering.mjs'
+const handoffs = 'skills/construction-skills-router/references/handoffs.md'
 const cases = [
+  [
+    engineering,
+    handoffs,
+    '| [Как выбрать раздел проекта](../SKILL.md#зависимости-решений) |',
+    '| Пропущен раздел |',
+    'Число передач',
+  ],
+  [
+    engineering,
+    'skills/structural-systems/references/ru.md',
+    '3,7 | 7,0 | 0,5 | 11,2',
+    '3,7 | 7,0 | 0,9 | 11,2',
+    'Получено 0.9',
+  ],
+  [
+    engineering,
+    'skills/concrete-detailing/references/ru.md',
+    '248,57 | 199 | 200',
+    '248,57 | 199 | 199',
+    'ожидалось 200',
+  ],
+  [
+    engineering,
+    'skills/concrete-detailing/references/ru.md',
+    '1,3021 > 1',
+    '0,8681 < 1',
+    'ожидалось 1,3021',
+  ],
+  [
+    engineering,
+    'skills/building-materials/references/ru.md',
+    '(31 + 30)/2 = 30,5 МПа',
+    '(31 + 30)/2 = 30 МПа',
+    'ожидалось 30,5',
+  ],
+  [
+    engineering,
+    'skills/openings-windows-doors/references/ru.md',
+    '2,5024 Вт/К',
+    '2,508 Вт/К',
+    'Получено 2.508',
+  ],
+  [
+    engineering,
+    'skills/building-services-tga/references/ru.md',
+    '343,5 л/сут',
+    '598 л/сут',
+    'ожидалось 343,5',
+  ],
+  [
+    engineering,
+    'skills/bim-management/references/ru.md',
+    'на 0,126 м³ по объёму',
+    'на 0,135 м³ по объёму',
+    'ожидалось 0,126',
+  ],
+  [engineering, handoffs, '37,716 м³', '37,734 м³', 'ожидалось 37,716'],
   [inputs, 'audit/scope-612.tsv', 'section\tkind', 'section\ttype', 'Изменён срез исходных данных'],
   [inputs, acoustics, link, link + ' · ' + link, 'Повтор привязки'],
   [inputs, acoustics, ' · [Вне таблиц 1114](text-review.md#глава-15)', '', 'Нет карточки для'],
@@ -178,7 +237,7 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc, review, textReview, limits, inputs]) {
+  for (const script of [check, calc, review, textReview, limits, inputs, engineering]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
     assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)

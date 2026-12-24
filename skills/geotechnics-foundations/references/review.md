@@ -8,7 +8,7 @@
 
 ### Передача фундамента в модель
 
-Для IFC 4.3.2.0 в [IfcSlabTypeEnum](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSlabTypeEnum.htm) для фундаментной плиты предусмотрено «BASESLAB». В [IfcFootingTypeEnum](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcFootingTypeEnum.htm) различаются «PAD_FOOTING», «STRIP_FOOTING» и «PILE_CAP». В этой редакции MAT_FOOTING не входит в перечень. Сначала установите функцию и вид опоры, затем сопоставьте тело и его аналитическую модель.
+Для IFC 4.3.2.0 в [IfcSlabTypeEnum](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcSlabTypeEnum.htm) для фундаментной плиты предусмотрено «BASESLAB». В [IfcFootingTypeEnum](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcFootingTypeEnum.htm) различаются «PAD_FOOTING», «STRIP_FOOTING» и «PILE_CAP». В этой редакции MAT_FOOTING не входит в перечень. Сначала установите функцию и вид опоры, затем сопоставьте тело и его аналитическую модель.
 
 Для первого приближения ленты при центральной силе 60 кН/м и условном давлении 120 кПа отношение даёт 0,50 м. Если первоначально не были включены ещё 12 кН/м постоянного веса, при той же ширине получим 144 кПа. Обновите вес при изменении ширины и пересчитайте R. Не используйте такие предварительные размеры как решение по основанию без изысканий.
 

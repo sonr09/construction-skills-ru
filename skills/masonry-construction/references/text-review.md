@@ -6,7 +6,7 @@
 
 ### Как передать несущую функцию стены
 
-В [IfcWallTypeEnum для IFC 4.3.2.0](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcWallTypeEnum.htm) есть, например, «SHEAR» и «PARTITIONING». Это назначение элемента. Несущую функцию укажите отдельно через «LoadBearing» в [Pset_WallCommon](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_WallCommon.htm). Не создавайте значения LOADBEARING и NONLOADBEARING в перечислении вместо логического поля. Проверьте стену с отсутствующим признаком отдельно от стены с явным отрицательным значением.
+В [IfcWallTypeEnum для IFC 4.3.2.0](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcWallTypeEnum.htm) есть, например, «SHEAR» и «PARTITIONING». Это назначение элемента. Несущую функцию укажите отдельно через «LoadBearing» в [Pset_WallCommon](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/Pset_WallCommon.htm). Не создавайте значения LOADBEARING и NONLOADBEARING в перечислении вместо логического поля. Проверьте стену с отсутствующим признаком отдельно от стены с явным отрицательным значением.
 
 ### Вводные данные
 

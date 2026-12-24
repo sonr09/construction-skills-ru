@@ -136,7 +136,7 @@
 
 Сопоставлены стандартные поля для бетона, рабочих стержней и хомутов. Их нельзя заменять одним числом без указания поверхности.
 
-В [Pset_ConcreteElementGeneral](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_ConcreteElementGeneral.htm) различайте ConcreteCover, ConcreteCoverAtMainBars и ConcreteCoverAtLinks. В учебной балке при слое до наружной поверхности хомута 25 мм, хомуте Ø8 и продольном Ø16 до поверхности продольного стержня 33 мм, до оси 41 мм при касании. Сверьте геометрией после записи. Отсутствие конкретного набора в старой версии зарегистрируйте как потерю свойства.
+В [Pset_ConcreteElementGeneral](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/Pset_ConcreteElementGeneral.htm) различайте ConcreteCover, ConcreteCoverAtMainBars и ConcreteCoverAtLinks. В учебной балке при слое до наружной поверхности хомута 25 мм, хомуте Ø8 и продольном Ø16 до поверхности продольного стержня 33 мм, до оси 41 мм при касании. Сверьте геометрией после записи. Отсутствие конкретного набора в старой версии зарегистрируйте как потерю свойства.
 
 ### Проверка 055
 

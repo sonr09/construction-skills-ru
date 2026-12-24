@@ -1,13 +1,15 @@
 # Реестр источников
 
-Сверка 23.12.2026. Ещё 36 карточек и отдельные расчётные условия проверены 24.12.2026. Список составлен по обозначениям и ссылкам в действующих русских инструкциях. В него включены также встреченные сокращённые ссылки, например СП 25 и СП 124. Обозначение серии без номера части, местные акты, паспорта и договоры требуют отдельного выбора.
+Сверка 23.12.2026. Ещё 38 карточек и отдельные расчётные условия проверены 24.12.2026. Список составлен по обозначениям и ссылкам в действующих русских инструкциях. В него включены также встреченные сокращённые ссылки, например СП 25 и СП 124. Обозначение серии без номера части, местные акты, паспорта и договоры требуют отдельного выбора.
 
 ## Документы технического регулирования
 
-Открыта 101 карточка Росстандарта. В каждой проверены обозначение, статус и дата введения. Для 100 в карточке указан статус «Действует». ГОСТ Р 57795-2017 оставлен для истории замены. В последнем столбце перечислены номера из раздела изменений карточки без повторов. «Нет в списке» означает только отсутствие записи в просмотренном перечне. Номер 0 передан как в карточке. Дату применения каждого изменения проверяйте отдельно.
+Открыты 103 карточки Росстандарта. В каждой проверены обозначение, статус и дата введения. Для 102 в карточке указан статус «Действует». ГОСТ Р 57795-2017 оставлен для истории замены. В последнем столбце перечислены номера из раздела изменений карточки без повторов. «Нет в списке» означает только отсутствие записи в просмотренном перечне. Номер 0 передан как в карточке. Дату применения каждого изменения проверяйте отдельно.
 
 | Карточка Росстандарта | Введение | Статус карточки | Видимые изменения |
 |---|---|---|---|
+| [ГОСТ 10180-2012](https://protect.gost.ru/gost/details/21f8b4ca-b5cf-4d4f-a2da-066262b992b6) | 01.07.2013 | Действует | нет в списке |
+| [СП 543.1325800.2024](https://protect.gost.ru/sp/details/aa507b62-ae20-4a8b-9556-fac0b95a9f0e) | 28.01.2025 | Действует | нет в списке |
 | [ГОСТ 125-2018](https://protect.gost.ru/gost/details/2d3a4d4f-f5a3-48ad-b62b-f1f082a11db8) | 01.05.2019 | Действует | две поправки |
 | [ГОСТ 16483.7-71](https://protect.gost.ru/gost/details/cdb6bde3-dca2-445e-87e0-2ba7ee9ed423) | 01.01.1973 | Действует | № 1, 2, 3 |
 | [ГОСТ 16483.10-73](https://protect.gost.ru/gost/details/a1134090-5a43-4c56-abb6-9433c6c90b8e) | 01.07.1974 | Действует | № 1, 2, 3 |
@@ -152,7 +154,7 @@
 
 ## Дополнения к проверке пояснений
 
-На 24.12.2026 для [электрической цепи](../skills/electrical-installations/references/text-review.md#электрическая-цепь-в-ifc) проверены классы и отношения в документации buildingSMART. В [описании IfcDistributionCircuit](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcDistributionCircuit.htm) указаны «IfcDistributionCircuit» и «IfcRelAssignsToGroup». Для [IDS](../skills/ifc-model-validation/references/text-review.md#версия-спецификации-и-версия-модели) отдельно указан статус источника схемы. Для [стены](../skills/masonry-construction/references/text-review.md#как-передать-несущую-функцию-стены) разграничены тип и признак несущей функции.
+На 24.12.2026 для [электрической цепи](../skills/electrical-installations/references/text-review.md#электрическая-цепь-в-ifc) проверены классы и отношения в документации buildingSMART. В [описании IfcDistributionCircuit](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcDistributionCircuit.htm) указаны «IfcDistributionCircuit» и «IfcRelAssignsToGroup». Для [IDS](../skills/ifc-model-validation/references/text-review.md#версия-спецификации-и-версия-модели) отдельно указан статус источника схемы. Для [стены](../skills/masonry-construction/references/text-review.md#как-передать-несущую-функцию-стены) разграничены тип и признак несущей функции.
 
 В [расчёте перемычки](../skills/openings-windows-doors/references/text-review.md#перемычка-и-равнодействующая) исходная геометрия клина служит для проверки равновесия. Это не нормативная схема армирования. Для российской ветви отдельно указан п. 9.53 СП 15 и его примечания. Аналогично, [контрольные температуры в печи](../skills/fire-protection-building/references/text-review.md#четыре-точки-стандартного-нагрева) не подтверждают огнестойкость конкретного узла.
 
@@ -199,6 +201,17 @@
 | [IFC4X3_ADD2.exp](https://github.com/buildingSMART/Standards-builds/blob/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/IFC4X3_ADD2.exp) | 876 | 133 | f67c8762b13a099c28082061e6f16b9ef1284ceec34069792afc702725675860 |
 
 Для [теплового задания помещений](../skills/bim-management/references/review.md#строки-685-710) сопоставлены XML трёх выпусков. Для [правил проверки](../skills/ifc-model-validation/references/review.md#строки-71-77) просмотрены тексты и классификация на снимке ce6f708. Для BLT003 сверены обе таблицы состава и имена контрольных файлов. Сторонний код не запускался. Поведение конкретного сервиса сертификации не подтверждалось.
+
+## Инженерная сверка
+
+24.12.2026 добавлены карточки ГОСТ 10180-2012 и СП 543.1325800.2024. В [отчёте по разделам](engineering.md) приведены выводы на учебных данных. При проверке использованы следующие границы.
+
+- Участок и дом. В [СП 53, пп. 6.8 и 7.4а](https://meganorm.ru/mega_doc/norm/pravila/0/sp_53_13330_2019_svod_pravil_planirovka_i_zastroyka.html) сверены смежные участки и изолированные выходы. В [СП 55, пп. 6.2.1, 6.2.2 и 7.10](https://meganorm.ru/mega_doc/norm/normy/0/sp_55_13330_2016_svod_pravil_doma_zhilye_odnokvartirnye_snip.html) проверены назначение помещений, уровень пола и пожарные характеристики. Для [СП 59, п. 1.3](https://tiflocentre.ru/download/sp59-13330-2020.pdf#page=4) отдельно отмечена собственность.
+- Конструкции. Сопоставлены пп. 7.3, 10.4, 10.12 и приложение Б СП 20 с изменениями 1-6, в том числе [подпункт «е» Б.8](https://kmdrus.ru/uploads/sp/%D0%A1%D0%9F_20.13330.2016.pdf#page=51). Для кладки проверены [пп. 7.10-7.11 и 9.71 СП 15](https://api.faufcc.ru/api/assets/93d24cd8-e57c-4d1e-8a50-abe0d61426f9/download#page=86). Для монолитного перекрытия в стенах проверен [п. 6.14.11 СП 14](https://bukva.ai/docs/sp-svod-pravil-sp-14-13330-2018). Для плиты с отверстием и анкеровки сверены [пп. 8.1.46-8.1.51, 10.3.17 и 10.3.25 СП 63](https://bukva.ai/docs/sp-svod-pravil-sp-63-13330-2018).
+- Инженерные системы. В [ГОСТ Р 70818, пп. 5.1.21, 5.4.4 и 5.5.2.2-5.5.2.4](https://rags.ru/documents/prod/gost-r_gosudarstvennyj-standart/2/gost_36273.html) разделены состав притока, рабочий объём и условия фильтрации. Сверены [пп. 7.8 и 8.2 СП 50](https://kmdrus.ru/uploads/sp/%D0%A1%D0%9F_50.13330.2024.pdf#page=20), [примечание 2 к табл. 1 СП 51](https://nav.tn.ru/cloud/iblock/c2e/c2e97a926cae6d0358a6e0cea239535b/SP-51.13330.2011-Zashchita-ot-shuma-_1_.pdf#page=18), [пп. 15.27-15.29 СП 256](https://meganorm.ru/mega_doc/norm_update_01032026/pravila/0/sp_256_1325800_2016_svod_pravil_elektroustanovki_zhilykh_i.html) и [изменение № 9](https://protect.gost.ru/sp/changesdetails/d438f64b-92ac-4527-8548-9b68adacfc66).
+- Пожарная проверка. Сопоставлены [СП 4, табл. 1 и п. 4.13](https://meganorm.ru/mega_doc/fire/pravila/0/prikaz_mchs_rossii_ot_24_04_2013_N_288_red_ot_27_06_2023_ob.html), [ст. 82, ч. 7](https://www.consultant.ru/document/cons_doc_LAW_78699/71a2397f45dc498720c1471f9aad80770ad6e8cf/) и [ст. 137, ч. 4 закона № 123-ФЗ](https://www.consultant.ru/document/cons_doc_LAW_78699/a1cdc9bdfa119ad41be46b48bf7e7b26f17478a6/). Требования к отдельной проходке определяйте по пересекаемой конструкции.
+- Испытания и контроль. Для образцов сверены [пп. 8.4-8.5 ГОСТ 10180](https://files.stroyinf.ru/Data2/1/4293782/4293782275.pdf#page=15). Для организации работ проверены [изменение № 1 СП 48](https://nav.tn.ru/cloud/iblock/84c/84cd28ac504df1558739c04076cf0157/SP-48.13330.2019-_Izmenenie-_1_.pdf), [изменение № 2 СП 48](https://nav.tn.ru/cloud/iblock/4a6/4a6178229cd4e6da39ed0d9c9d0859e2/SP-48.13330.2019-_Izmenenie-_-2_.pdf#page=2), [ст. 53 ГрК РФ](https://www.consultant.ru/document/cons_doc_LAW_51040/5cbb8e792a7a0d3653cf7ccce0de76f92e1d08d8/) и [раздел 5 СП 543](https://sudact.ru/law/prikaz-minstroia-rossii-ot-27122024-n-950pr/sp-543.1325800.2024/5/).
+- Обмен. Вместо переходов на рабочую редакцию использованы страницы выпуска IFC 4.3.2.0. Для 47 ранее использованных страниц проверено наличие пути в [дереве выпуска](https://github.com/buildingSMART/Standards-builds/tree/610ee3f95db9d0380b1eb8de4dc6e17833531518/IFC/RELEASE/IFC4_3/HTML/lexical). По существу дополнительно сверены [IfcOpeningElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcOpeningElement.htm), [Qto_WallBaseQuantities](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/Qto_WallBaseQuantities.htm) и [IfcRoot](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRoot.htm). Проверка путей не доказывает постоянную доступность сервера.
 
 ## Порядок обновления
 

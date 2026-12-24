@@ -212,10 +212,11 @@ for (const [i, [d, ...values]] of rows(rc, 'Диаметр, мм | В15', 12).en
     eq(Math.ceil((435 * d) / (4 * bond) - 1e-9), values[j])
   })
 }
-for (const [d, l, partial] of rows(rc, 'd, мм | Базовая длина')) {
+for (const [d, l, partial, withMinimum] of rows(rc, 'd, мм | Базовая длина')) {
   const exact = (435 * d) / 10.5
   eq(exact, l, 0.005)
   eq(Math.ceil(0.8 * exact - 1e-9), partial)
+  eq(Math.ceil(Math.max(0.8 * exact, 15 * d, 200, 0.3 * exact) - 1e-9), withMinimum)
 }
 eq(Math.max(((435 * 6) / 10.5) * 0.8, 15 * 6, 200, (0.3 * 435 * 6) / 10.5), 200)
 assert(rc.includes('Не выдавайте 199 мм'))

@@ -17,24 +17,24 @@
 
 Для контроля геометрии сравните [независимый обмер выреза](text-review.md#независимый-обмер-окна-и-стены) с изменением объёма стены. Не заменяйте объём выреза объёмом материала рамы.
 
-Свяжите стену с IfcOpeningElement через IfcRelVoidsElement, а проём с окном через IfcRelFillsElement. В IFC 4.3 для самого проёма существенно «ContainedInStructure shall be NIL». Пространственный контейнер стены проверяйте отдельно. Для пустого проёма не создавайте фиктивное окно. Если в геометрии вырез уже учтён, проверьте поведение приёмника и повторное вычитание. [IfcOpeningElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOpeningElement.htm) · [IfcRelFillsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelFillsElement.htm)
+Свяжите стену с IfcOpeningElement через IfcRelVoidsElement, а проём с окном через IfcRelFillsElement. В IFC 4.3 для самого проёма существенно «ContainedInStructure shall be NIL». Пространственный контейнер стены проверяйте отдельно. Для пустого проёма не создавайте фиктивное окно. Сверьте RepresentationIdentifier в представлении проёма. Для Body вырез вычитают из тела основания. Для Reference в [IFC 4.3.2.0, IfcOpeningElement, разд. 5.4.3.40.1](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcOpeningElement.htm) сказано «the Reference shape representation of the opening is not subtracted». Отверстие уже есть в теле основания. Если приёмник вернул обработанное тело, не вычитайте проём второй раз. Отдельно проверьте правильность связей. [IfcOpeningElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcOpeningElement.htm) · [IfcRelFillsElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelFillsElement.htm)
 
-Контрольная стена 6 × 3 × 0,3 м и проём 1,2 × 1,5 м. Без других подрезок и пересечений получаем:
+Контрольная стена С-01 размером 6 × 3 × 0,3 м и проём 1,2 × 1,5 м. Площадь определяйте по проекции срединной плоскости стены, в описании GrossSideArea указано «middle plane of the wall». Без других подрезок и пересечений получаем:
 
 | Свойство Qto_WallBaseQuantities | Значение | Контроль |
 |---|---:|---|
-| GrossSideArea | 18 м² | Одна сторона по принятой плоскости |
+| GrossSideArea | 18 м² | Проекция срединной плоскости без вырезов |
 | NetSideArea | 16,2 м² | Исключено 1,8 м² |
 | GrossVolume | 5,4 м³ | До проёма |
 | NetVolume | 4,86 м³ | Исключено 0,54 м³ |
 
-При сложных стыках проверьте обрезку соединениями и ниши по определению свойства. Различайте площадь одной стороны и площадь всех отделываемых поверхностей. [Определения количеств](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Qto_WallBaseQuantities.htm)
+При сложных стыках проверьте обрезку соединениями и ниши по определению свойства. Различайте площадь одной стороны и площадь всех отделываемых поверхностей. [Определения количеств](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/Qto_WallBaseQuantities.htm)
 
 ## Координаты и повторная выдача
 
 Сверьте [контроль преобразования](review.md#независимая-точка-на-карте) и геометрию в местной системе. Если стена имеет верный внешний габарит, но объём завышен, проверьте IfcOpeningElement, связи с заполнением и фактическую глубину выреза. После удаления проёма проверьте, где осталось заполнение. Отдельно исключите повторный подсчёт тел в стыках. Сравнение только внешних габаритов не обнаруживает потерю проёма.
 
-Сначала приведите к единой шкале единицы проекта и целевой карты. Раскройте цепочки локальных размещений снизу вверх. В IfcMapConversion проверьте направление X, коэффициент масштаба, затем Eastings, Northings и OrthogonalHeight. Для координаты 12000 мм при масштабе 0,001 до метров приращение равно 12 м. Вторичное деление на тысячу даст ошибочные 0,012 м. [IfcMapConversion](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcMapConversion.htm)
+Сначала приведите к единой шкале единицы проекта и целевой карты. Раскройте цепочки локальных размещений снизу вверх. В IfcMapConversion проверьте направление X, коэффициент масштаба, затем Eastings, Northings и OrthogonalHeight. Для координаты 12000 мм при масштабе 0,001 до метров приращение равно 12 м. Вторичное деление на тысячу даст ошибочные 0,012 м. [IfcMapConversion](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcMapConversion.htm)
 
 Сохраните GlobalId неизменённых объектов. Не используйте номер строки STEP для сопоставления версий. После передачи сравните иерархию, число объектов, три репера, объёмы и связи проёмов. Потери при понижении версии запишите с идентификатором, исходным значением, заменой и последствиями для сметы.
 
@@ -44,21 +44,21 @@
 
 | Связь | Откуда | К чему | Контрольный дефект |
 |---|---|---|---|
-| [IfcRelAggregates](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelAggregates.htm) | RelatingObject | RelatedObjects | Этаж включён в состав самого себя |
-| [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Экземпляр стены имеет два основных контейнера |
-| [IfcRelReferencedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Дополнительную ссылку приняли за второй экземпляр |
-| [IfcRelVoidsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelVoidsElement.htm) | RelatingBuildingElement | RelatedOpeningElement | У окна есть заполнение, но вырез не связан со стеной |
-| [IfcRelFillsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelFillsElement.htm) | RelatingOpeningElement | RelatedBuildingElement | У двери связь ведёт к другому проёму |
-| [IfcRelDefinesByType](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelDefinesByType.htm) | RelatingType | RelatedObjects | После замены блока потеряна ссылка на тип |
-| [IfcRelAssignsToGroup](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelAssignsToGroup.htm) | RelatingGroup | RelatedObjects | Труба в нужном помещении, но вне назначенной системы |
+| [IfcRelAggregates](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelAggregates.htm) | RelatingObject | RelatedObjects | Этаж включён в состав самого себя |
+| [IfcRelContainedInSpatialStructure](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Экземпляр стены имеет два основных контейнера |
+| [IfcRelReferencedInSpatialStructure](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm) | RelatingStructure | RelatedElements | Дополнительную ссылку приняли за второй экземпляр |
+| [IfcRelVoidsElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelVoidsElement.htm) | RelatingBuildingElement | RelatedOpeningElement | У окна есть заполнение, но вырез не связан со стеной |
+| [IfcRelFillsElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelFillsElement.htm) | RelatingOpeningElement | RelatedBuildingElement | У двери связь ведёт к другому проёму |
+| [IfcRelDefinesByType](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelDefinesByType.htm) | RelatingType | RelatedObjects | После замены блока потеряна ссылка на тип |
+| [IfcRelAssignsToGroup](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelAssignsToGroup.htm) | RelatingGroup | RelatedObjects | Труба в нужном помещении, но вне назначенной системы |
 
-Для пары стена - окно сначала найдите [IfcOpeningElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOpeningElement.htm). Сопоставьте идентификаторы проёма в двух связях. Затем проверьте пересечение фактических тел и объём выреза. Наличие связи без геометрии или совпадение координат без связи не подтверждает корректность обмена.
+Для пары стена - окно сначала найдите [IfcOpeningElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcOpeningElement.htm). Сопоставьте идентификаторы проёма в двух связях. Затем проверьте пересечение фактических тел и объём выреза. Наличие связи без геометрии или совпадение координат без связи не подтверждает корректность обмена.
 
-Одна физическая колонна может пересекать несколько этажей. Для IFC 4.3.2 основная связь пространственного включения имеет ограничение «a single spatial structure element». Дополнительные связи отражают участие элемента в других пространственных частях. [IfcRelContainedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) · [IfcRelReferencedInSpatialStructure](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm)
+Одна физическая колонна может пересекать несколько этажей. Для IFC 4.3.2 основная связь пространственного включения имеет ограничение «a single spatial structure element». Дополнительные связи отражают участие элемента в других пространственных частях. [IfcRelContainedInSpatialStructure](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelContainedInSpatialStructure.htm) · [IfcRelReferencedInSpatialStructure](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelReferencedInSpatialStructure.htm)
 
 | Задача | Представление | Как проверить количество |
 |---|---|---|
-| Одна колонна на два этажа | Один экземпляр, основной контейнер и дополнительная ссылка | Одна марка экземпляра в уникальной выборке |
+| Одна колонна на два этажа | Один экземпляр, основной контейнер и дополнительная ссылка | Один проверенный GlobalId при двух пространственных связях |
 | Две отдельные монтажные части | Два экземпляра с границей по стыку | Их суммы по высоте и объёму совпадают с монтажной схемой |
 | Сборка с частями | Связь целого и составляющих | Считать целое или детали согласно измерителю |
 | Один тип на несколько элементов | Связь типа с экземплярами | Число типов не определяет число изделий |
@@ -67,7 +67,9 @@
 
 ## Тип и экземпляр
 
-Для одной пары имени набора и свойства проверьте обе области. Схема описывает приоритет «the property value defined at the occurrence overrides the value defined at the type». [IfcRelDefinesByType, раздел о свойствах](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelDefinesByType.htm)
+До подсчёта проверьте уникальность идентификаторов в пределах согласованного файла. У [IfcRoot, UR1](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRoot.htm) указано «The attribute GlobalId should be unique». Две колонны по 0,54 м³ с одной маркой К1 и разными идентификаторами дают 1,08 м³. Одна колонна с дополнительной ссылкой на второй этаж даёт 0,54 м³. Два самостоятельных экземпляра с повторным идентификатором верните на исправление. Автоматическое удаление одного может скрыть ошибку.
+
+Для одной пары имени набора и свойства проверьте обе области. Схема описывает приоритет «the property value defined at the occurrence overrides the value defined at the type». [IfcRelDefinesByType, раздел о свойствах](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelDefinesByType.htm)
 
 | У типа | У экземпляра | Ожидаемая обработка |
 |---|---|---|

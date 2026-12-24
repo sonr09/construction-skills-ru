@@ -6,9 +6,9 @@
 
 ### Независимый обмер окна и стены
 
-Габарит стены 10 × 0,335 × 2,75 м даёт 9,2125 м³. Сквозной проём 1,26 × 1,385 м исключает 0,5846085 м³. Остаток 8,6278915 м³. Вычет по наружному объёму рамы вместо размера проёма даёт другой результат. Пересечение со второй стеной проверяйте после вычета проёмов. При передаче используйте [IfcRelVoidsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelVoidsElement.htm) и [IfcRelFillsElement](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRelFillsElement.htm) по версии схемы, затем сравните тело после чтения.
+Габарит стены 10 × 0,335 × 2,75 м даёт 9,2125 м³. Сквозной проём 1,26 × 1,385 м исключает 0,5846085 м³. Остаток 8,6278915 м³. Вычет по наружному объёму рамы вместо размера проёма даёт другой результат. Пересечение со второй стеной проверяйте после вычета проёмов. При передаче используйте [IfcRelVoidsElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelVoidsElement.htm) и [IfcRelFillsElement](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcRelFillsElement.htm) по версии схемы, затем сравните тело после чтения.
 
-Для проверки размерности откройте [IfcUnitAssignment](https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcUnitAssignment.htm). Если в проекте 12000 мм, соответствующая длина в метрах 12. Если после обмена получилось 0,012 м, данные были масштабированы дважды.
+Для проверки размерности откройте [IfcUnitAssignment](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcUnitAssignment.htm). Если в проекте 12000 мм, соответствующая длина в метрах 12. Если после обмена получилось 0,012 м, данные были масштабированы дважды.
 
 ### Вводные данные
 
