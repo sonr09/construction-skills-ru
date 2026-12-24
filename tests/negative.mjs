@@ -12,7 +12,31 @@ const check = 'tests/check.mjs'
 const calc = 'tests/calculations.mjs'
 const review = 'tests/review.mjs'
 const textReview = 'tests/text-review.mjs'
+const limits = 'tests/limits.mjs'
 const cases = [
+  [limits, 'audit/scope-208.tsv', 'section\trows', 'section\tline', 'Изменён срез ограничений'],
+  [
+    limits,
+    'skills/geotechnics-foundations/references/limits.md',
+    'Строки 642.',
+    'Строки 643.',
+    'Неверная привязка 093',
+  ],
+  [
+    limits,
+    'skills/concrete-detailing/references/text-review.md',
+    'limits.md#проверка-039',
+    'limits.md#проверка-040',
+    'Расхождение решения 039',
+  ],
+  [calc, 'skills/structural-analysis/references/limits.md', '1369,846 кН', '1193,113 кН', '1369,846'],
+  [
+    calc,
+    'skills/fire-protection-building/references/limits.md',
+    'скорость 1 см/мин',
+    'скорость 1 мм/мин',
+    'Единицы скорости прогиба',
+  ],
   [textReview, 'audit/scope-2358.tsv', 'section\tline', 'section\trow', 'Изменена выборка вне таблиц'],
   [
     textReview,
@@ -107,7 +131,7 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc, review, textReview]) {
+  for (const script of [check, calc, review, textReview, limits]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
     assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)

@@ -603,4 +603,219 @@ brackets((x - 1) ** 2, 5)
 example(metal, 'Для значения ψ')(8.2 - 1.05 * 0.2, 2)
 example(metal, 'относительной гибкости 1')((1 + 0.21 * 0.8 + 0.75) / 2, 3)
 
+// Каждый результат ищем только внутри своей проверки.
+const checks = new Map()
+for (const line of readFileSync(new URL('../audit/scope-208.tsv', import.meta.url), 'utf8')
+  .trimEnd()
+  .split(/\r?\n/)
+  .slice(1)) {
+  const [number, id] = line.split('\t')
+  checks.set(+number, { id, number })
+}
+function limit(i, n, digits = 0) {
+  const { id, number } = checks.get(i)
+  group = id + ' / ' + number
+  const section = doc(id + '/references/limits.md').split('### Проверка ' + number + '\n')[1]
+  assert(section, group)
+  const body = section
+    .split('\n### ')[0]
+    .trim()
+    .split('\n\n')
+    .at(-1)
+    .replace(/https:\/\/\S+/g, '')
+    .replaceAll('−', '-')
+  printed(body, n, digits)
+}
+
+{
+  const log = Math.log10,
+    pi = Math.PI
+  limit(3, 20 * log(2), 2)
+  limit(5, Math.sqrt(1e7 * (1 / 100 + 1 / 25)) / (2 * pi), 2)
+  const impact = [62, 62, 62, 62, 62, 62, 61, 60, 59, 58, 57, 54, 51, 48, 45, 42]
+  const shifted = (s) => impact.reduce((sum, c) => sum + Math.max(0, c + 6 - (c + s)), 0)
+  let shift = 0
+  while (shifted(shift) > 32) shift++
+  limit(7, shifted(shift))
+  limit(7, shifted(shift - 1))
+  limit(7, impact[7] + shift)
+  limit(9, -10 * log(10 ** -5 + 10 ** -5.5), 2)
+  limit(11, 20 * log(40 / 10), 2)
+  limit(11, (3 * (40 - 10)) / 1000, 2)
+  limit(13, 60 + 10 * log(0.25), 2)
+  limit(15, -10 * log((9 * 10 ** -5 + 10 ** -3) / 10), 2)
+  limit(16, 10 ** 0.01, 4)
+  limit(17, 44 * (1 - 0.6), 1)
+  limit(18, 10 * 300 * 0.7 - 5 * 300)
+  limit(19, (0.1 + 0.8 * 0.7 * 0.2) * 0.12 * 1000, 2)
+  limit(20, (200 * 100) / 1000)
+  limit(21, 19.5 * 0.66, 2)
+  limit(21, 19.5 * 0.8, 2)
+  limit(22, (100 * 0.5 * 44) / 12, 2)
+  limit(26, 1.2 + 0.4 - 0.7, 1)
+  limit(27, 26.56 * 20, 1)
+  const pressure = 1168 - ((1168 - 321) * 3.76) / (3.76 + 11.5)
+  const moisture = (q) => 2160 * 0.00072 * ((1168 - q) / 3.76 - (q - 321) / 11.5)
+  const drying = 2160 * 0.00072 * 500 * (1 / 3.76 + 1 / 11.5)
+  for (const i of [28, 59]) {
+    limit(i, pressure, 2)
+    limit(i, moisture(411), 2)
+  }
+  limit(28, moisture(446), 2)
+  limit(59, drying, 2)
+  limit(59, moisture(411) - drying, 2)
+  limit(30, 100 / Math.E, 2)
+  const u = Math.log(1398 / 0.8 / 610.5),
+    temp = (237.3 * u) / (17.269 - u)
+  limit(31, temp, 2)
+  limit(31, (temp - 2.8) / (20 - 2.8), 3)
+  limit(34, (5700 * (1 - 1 / 3)) / 60, 2)
+  limit(35, 1600 * 0.12)
+  limit(36, 130 / 3600 / 2, 5)
+  limit(36, 130 / 3600 / ((pi * 0.15 ** 2) / 4), 2)
+  limit(37, 0.65 + 1.6, 2)
+  limit(38, 33000 / 100)
+  limit(39, ((1000 - 40) * 200) / 1000)
+  limit(39, ((1000 - Math.max(100, 40 + 35)) * 200) / 1000)
+  for (const d of [16, 20]) limit(42, d * (d < 20 ? 5 : 8))
+  limit(46, (2 * 1 * 100 * 80 * 2) / 1000)
+  limit(46, (12 * 100 * 15 * 2) / 1000)
+  limit(47, (0.1 * 14.5 * 250 ** 2 * 500) / 1e6, 4)
+  limit(47, Math.sqrt(1 - 0.6 ** 2), 2)
+  limit(47, 1 - 0.6, 2)
+  limit(54, 25 + 8 + 16 / 2)
+  limit(57, 10 * 40 * 0.092, 1)
+  limit(57, 10 * 40 * -0.012, 1)
+  const improvement = 13 * log(90) - 14.2 * log(15) + 20.8
+  limit(58, improvement, 3)
+  limit(58, 46 + improvement - 1.6, 2)
+  limit(60, 450 / 300, 1)
+  limit(61, 1000 * Math.hypot(0.012, -0.055), 2)
+  let xx = 0,
+    yy = 0
+  for (let j = 0; j < 10000; j++) {
+    const t = ((j + 0.5) * 0.75) / 10000
+    xx += (Math.cos((t * t) / 2) * 225) / 10000
+    yy += (Math.sin((t * t) / 2) * 225) / 10000
+  }
+  limit(62, xx, 5)
+  limit(62, yy, 5)
+  limit(62, yy - 400 * (1 - Math.cos(0.75 ** 2 / 2)), 5)
+  limit(65, (230 / 160 - 0.45) / 0.02, 3)
+  limit(66, 0.04 * 0.66 * 8, 4)
+  limit(68, 10 * 42)
+  limit(70, 11000 / Math.sqrt(3) / 400, 2)
+  limit(73, 95 / 90, 3)
+  limit(78, 1200 * 0.5)
+  const span = 600,
+    depth = 40
+  const fireMethod = doc('fire-protection-building/references/limits.md')
+    .split('### Проверка 083\n')[1]
+    .split('### Проверка 084')[0]
+  assert(
+    fireMethod.includes('скорость ' + span ** 2 / (9000 * depth) + ' см/мин.'),
+    'Единицы скорости прогиба',
+  )
+  limit(83, span / 20)
+  limit(83, (10 * span ** 2) / (9000 * depth))
+  limit(86, 3000 / 140, 2)
+  limit(86, 3000 / 160, 2)
+  const loss = 0.7 * (30 - 4) + 7,
+    width = 160 - 2 * loss,
+    height = 240 - loss
+  const modulus = (width * height ** 2) / 6
+  limit(89, width, 1)
+  limit(89, height, 1)
+  limit(89, modulus / 1000, 2)
+  limit(89, 4.69e6 / modulus, 2)
+  limit(91, 25 + 8 + 16 / 2)
+  limit(92, ((100 / 0.005 / 1000) * 1.3 * 0.4) / 0.7, 2)
+  limit(93, pi * 0.2 * 4, 3)
+  limit(93, 180 / (pi * 0.2 * 4), 2)
+  limit(94, (0.5 * 30 * 4 ** 2) / 3)
+  limit(95, (0.4 / 0.5) * 9.81, 3)
+  const B = 2.35,
+    V = 121.7,
+    e = B / 2 - (155.2 - 43 * 0.98) / V
+  limit(98, e, 3)
+  for (const sign of [-1, 1]) limit(98, (V / B) * (1 + (sign * 6 * e) / B), 2)
+  limit(98, 62 - (26.7 + 28), 1)
+  limit(99, (4 * 3 - 1 * 2) * 0.2, 2)
+  limit(102, 1.3 * 0.9, 2)
+  limit(103, (40 * (300 - 160)) / 2 / (40 + 60))
+  let sum = 0
+  for (let i = 1; i < 80; i += 2)
+    for (let j = 1; j < 80; j += 2) {
+      sum += (Math.sin((i * pi) / 2) * Math.sin((j * pi) / 2)) / (i * j * (i * i + j * j) ** 2)
+    }
+  const D = (70000 * 6 ** 3) / (12 * (1 - 0.22 ** 2))
+  limit(110, (16 * 0.0008 * 800 ** 4 * sum) / (pi ** 6 * D), 2)
+  limit(119, Math.max(30, 18 + 17))
+  limit(119, Math.hypot(18, 17), 2)
+  limit(123, pi * 16 ** 2, 2)
+  limit(126, 40 + 12 + 0.9 * 18 + 0.7 * 6, 1)
+  limit(128, 60 * 0.12 - (20 * 0.12 ** 2) / 2, 3)
+  limit(129, 30 / (1 - 0.25))
+  limit(130, 0.15 / ((1 + 30 / 60) * (0.3 + 0.2)), 2)
+  limit(131, (0.56 * 2500 * 240) / 1000)
+  limit(133, (1000 * 0.03 * 440) / 2 / 17.84 / 9.29, 2)
+  limit(135, 1 - Math.sqrt(1 - 2 * 0.14), 5)
+  const area = (0.24 + 0.5) * (0.4 + 0.5)
+  limit(137, area, 3)
+  limit(137, 1549 - 269 * area, 3)
+  limit(137, 1549 - 269 * 1.323, 3)
+  limit(138, 0.5 * 0.001 * Math.min(0.5 * 50 * 12, 40 * 12, 400), 3)
+  limit(139, (1000 * 5 * 5 * 4 ** 4) / (384 * 2500), 2)
+  limit(141, 100 * Math.tan(pi / 6), 2)
+  limit(143, 9.81 * 2 * 12, 2)
+  limit(145, 49.85 * 0.85, 2)
+  limit(146, 61.7 - 0.31 * 17.09, 4)
+  limit(147, (349.94 - 256.4) / 108.5, 4)
+  for (const q of [108.5, 118.4]) limit(147, 349.94 - q * 0.79, 3)
+  limit(148, (0.76 * 5.2 * Math.sqrt(12)) / 0.3, 2)
+  limit(149, 1549 / 2.4 ** 2 + 0.6 * 25 * 1.35, 2)
+  for (const f of [0.6, 0.3]) limit(150, 773.4 + f * 336.8, 2)
+  for (const l of [5000, 15000]) limit(151, (140 * 160 ** 2) / l / 900, 4)
+  limit(153, (314 * 235) / 1000, 2)
+  limit(155, 13.8 - 29.4 / 6, 2)
+  limit(156, (18.06 * 10) / 25, 3)
+  limit(156, ((18.06 * 10) / 25) * 3.5, 3)
+  limit(157, 3.1255 * 30.45 + 0.7776 * 47.93, 6)
+  limit(157, 0.7776 * 30.45 + 3.0248 * 47.93, 6)
+  limit(157, (132.11 - 0.7776 * 47.93) / 30.45 - 3.1255, 5)
+  limit(158, 17.7 / (0.24 * 3 * (1 - 0.604)), 2)
+  limit(159, (0.31 * 12) / 12.6, 4)
+  limit(162, 2 * (30 + 8) + 4 * 16 + 3 * 30)
+  limit(165, pi * 12 ** 2, 2)
+  limit(168, (20 * 4000 * 24) / 1000)
+  limit(169, (0.02 * 30) / 60, 3)
+  limit(175, 3000 / 71 ** 2, 4)
+  limit(177, (630 / 618 - 1) * 100, 2)
+  limit(178, 2.71 * 1.6 + 2.03, 3)
+  limit(179, 10 / Math.sqrt(2), 2)
+  const bend = 2.2 * 1.2 ** 2 + 0.025 * 4 ** 2
+  limit(180, bend, 3)
+  limit(180, 3.1 * 1.2 ** 2, 3)
+  limit(181, 0.75 * 8 * 1.2, 2)
+  limit(181, 1.2 * 4 * 1.2, 2)
+  limit(182, (0.45 * pi * 4 * 50) / 1000, 3)
+  limit(183, (765 * 29.44 * 0.6) / 1.1, 2)
+  limit(184, (1.5 * pi * 8 * 60) / 1000, 3)
+  limit(185, 1.2 - (0.02 * 320) / 16, 2)
+  limit(189, loss, 1)
+  limit(191, 36 - (30 - 4) * 0.7, 1)
+  limit(192, (360 / 6) * Math.sqrt(240 / 206000), 4)
+  limit(193, ((2 * 287.5) / 476.3 - 1) ** 2, 5)
+  limit(195, 120000 / (140 * 8), 2)
+  limit(197, (0.8 * 500 * 240) / 1000)
+  limit(200, 100 * Math.sqrt(240 / 206000), 4)
+  limit(201, (400 - 6) / 2 / 20, 2)
+  limit(201, (2 * 400 * 20 + 360 * 6) / 100, 2)
+  for (const f of [18.5, 18.55]) limit(202, (f * 1.1) / (0.574 * 35.5), 6)
+  limit(204, 979 + 20)
+  limit(204, (0.87 * Math.sqrt(120 ** 2 - 120 * 40 + 40 ** 2 + 3 * 60 ** 2)) / 240, 4)
+  limit(206, 240 / Math.ceil(240 / 50))
+  limit(207, 4 * 2 * bend, 3)
+}
+
 console.log('Числовых проверок: ' + tested)

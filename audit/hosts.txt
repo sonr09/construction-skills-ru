@@ -11,6 +11,7 @@ gostguru.com
 ifc43-docs.standards.buildingsmart.org
 kmdrus.ru
 komplid.ru
+matest.ru
 meganorm.ru
 nav.tn.ru
 ntm.ru
@@ -25,6 +26,8 @@ tiflocentre.ru
 truda.pro
 uvedns.gostinfo.ru
 www.consultant.ru
+www.elec.ru
+www.facade.ru
 www.frcds.ru
 www.kontur-extern.ru
 www.mos.ru
