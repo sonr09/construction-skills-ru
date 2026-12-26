@@ -4,6 +4,7 @@ import { strict as assert } from 'node:assert'
 import { resolve, dirname, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { trace } from './trace.mjs'
+import './freecad.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (f) => readFileSync(resolve(root, f), 'utf8').replace(/\r\n/g, '\n')
@@ -147,15 +148,28 @@ for (const f of [
   'tests/README.md',
   ...all('skills'),
   ...all('audit'),
+  ...all('addons/ifcopenshell-bim-authoring'),
 ]) {
   const st = lstatSync(local(f))
   if (st.isDirectory()) continue
   if (f.startsWith('skills/'))
     assert.match(
       f,
-      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|inputs|handoffs|house|house-02))\.md$/,
+      /^skills\/[\w-]+\/(?:SKILL|references\/(?:chapters|ru|review|text-review|limits|inputs|handoffs|house|house-02|editions))\.md$/,
     )
   if (f.endsWith('.md')) checkDoc(f, !f.startsWith('audit/') && !f.startsWith('tests/'))
+}
+const ifcAddon = 'addons/ifcopenshell-bim-authoring/'
+assert(read(ifcAddon + 'SKILL.md').startsWith('---\nname: ifcopenshell-bim-authoring\ndescription: '))
+assert(read(ifcAddon + 'agents/openai.yaml').includes('value: "ifc"'))
+const sampleCalls = [...read(ifcAddon + 'references/session.md').matchAll(/^```json\n(.*?)\n```/gms)]
+assert(sampleCalls.length >= 5)
+for (const [, json] of sampleCalls) {
+  const call = JSON.parse(json)
+  if (call.params) {
+    const params = JSON.parse(call.params)
+    if (params.attributes) JSON.parse(params.attributes)
+  }
 }
 for (const f of all('archive')) {
   local(f)
@@ -178,8 +192,8 @@ const registered = [
     /^\| \[([^\]]+)\]\((https:\/\/protect\.gost\.ru\/\S+?)\) \| (\d\d\.\d\d\.\d{4}) \| (Действует|Заменен) \|/gm,
   ),
 ]
-assert.equal(registered.length, 103)
-assert.equal(new Set(registered.map((x) => x[2])).size, 103)
+assert.equal(registered.length, 107)
+assert.equal(new Set(registered.map((x) => x[2])).size, 107)
 assert.deepEqual(
   registered.filter((x) => x[4] === 'Заменен').map((x) => x[1]),
   ['ГОСТ Р 57795-2017'],
@@ -237,5 +251,6 @@ assert.equal(result.stats.chapters, 644)
 assert.equal(result.stats.tables, 638)
 assert.equal(result.stats.followUp, 116)
 assert.equal(result.stats.files, 34)
+await import('./standards.mjs')
 metrics.hosts = used.size
 console.log(metrics, result.stats)

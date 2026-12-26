@@ -1,6 +1,7 @@
 // Сравнение напечатанных результатов с независимым пересчётом.
 // Десятичная запятая и точность округления взяты из самих таблиц.
 import assert from 'node:assert/strict'
+import './ids-precision.mjs'
 import { readFileSync } from 'node:fs'
 
 const doc = (file) =>
@@ -944,6 +945,161 @@ function limit(i, n, digits = 0) {
   limit(203, Math.hypot((120 * (1 - 2 * r)) / s2, 55 / critical(750)), 4)
 }
 
+// Пять оставшихся случаев. Сверяем и числа, и выводы, для которых важны знак и единица.
+function requireCase(i, fragment) {
+  const { id, number } = checks.get(i)
+  const section = doc(id + '/references/limits.md').split('### Проверка ' + number + '\n')[1].split('\n### ')[0]
+  assert(section.includes(fragment), number + ' / ' + fragment)
+}
+
+{
+  const forces = [35, 41, 53, 71, 83]
+  const rows = forces.slice(1).map((n, i) => n - forces[i])
+  const peak = Math.max(...rows), area = 400 * 150
+  eq(rows.reduce((a, b) => a + b), 48)
+  requireCase(76, rows.join(', ') + ' кН')
+  const demand = peak * 1000 / area
+  limit(76, demand, 2)
+  limit(76, peak / 15, 2)
+  eq(+(peak > 15 && 48 / rows.length < 15), 1)
+  // TR 066 (2020-11), 2.9–2.12. Очень шероховатая поверхность.
+  const mu = (fc) => 0.8 + 0.2 * (Math.min(fc, 35) - 20) / 15
+  const nu = (fc) => 0.55 * Math.min(1, Math.cbrt(30 / fc))
+  requireCase(76, 'μ = 1,0 начинается с fck = 35 МПа')
+  limit(76, mu(30), 5)
+  limit(76, 0.5 * nu(30) * 17, 3)
+  limit(76, Math.min(0.5 * 1.2 + mu(30) * 0.3, 0.5 * nu(30) * 17), 3)
+  const rho = 120 / area, minRho = Math.max(0.2 * 3.2 / 500, 0.001)
+  limit(76, minRho, 5)
+  eq(+(rho >= minRho), 1)
+  const fc = 0.85 * 35 / 1.5, steel = Math.min(30000 / 120, 500 / 1.15)
+  const interlock = 0.2 * Math.cbrt(35)
+  const friction = mu(35) * 0.5 * 0.8 * rho * steel
+  const dowel = 0.9 * 0.9 * rho * Math.sqrt(500 / 1.15 * fc)
+  const cap = 0.5 * nu(35) * fc
+  const resistance = Math.min(cap, interlock + friction + dowel)
+  for (const n of [interlock, friction, dowel, resistance, cap, demand / resistance]) limit(76, n, 5)
+  limit(76, 2.10 - 1.80, 2)
+}
+
+{
+  const P = 48000, L = 600, b = 100
+  for (const k of [60, 15]) {
+    const alpha = Math.sqrt(k / (200000 * 3))
+    const N = (x) => P * Math.sinh(alpha * (L - x)) / Math.sinh(alpha * L)
+    const tau = (x) => P * alpha / b * Math.cosh(alpha * (L - x)) / Math.sinh(alpha * L)
+    limit(80, tau(0), 5)
+    limit(80, tau(0) / k, 5)
+    limit(80, (P - N(150)) / 1000, 3)
+    eq(N(0), P)
+    eq(N(L), 0)
+    // Контроль равновесия численным интегрированием потока, шаг 0,1 мм.
+    let sum = 0
+    for (let i = 0; i < 6000; i++) sum += b * tau((i + 0.5) / 10) / 10
+    eq(sum, P, 0.003)
+  }
+  limit(80, (13 / 12 - 1) * 100, 2)
+  requireCase(80, 'трещина выросла, требование долговечности нарушено')
+  const rotation = (x) => {
+    const wall = 100 * x / 4, frame = 100 - wall
+    eq(wall * 4, 100 * x)
+    return (wall / 30000 - frame / 10000) / 4
+  }
+  limit(80, rotation(1), 6)
+  eq(rotation(3), 0)
+}
+
+{
+  limit(157, -3.1255 * 30.45 - 0.7776 * 47.93 - 132.11, 6)
+  // Независимое интегрирование по участкам. Правило Симпсона точно до третьей степени.
+  const L = 3, a = 1.5, EI = 18000, q = 12, k = 200000 * 300 / 3000
+  const integrate = (end, f) => end * (f(0) + 4 * f(end / 2) + f(end)) / (6 * EI)
+  const F = (x, y) => integrate(Math.min(x, y), z => (x - z) * (y - z))
+  const w = x => integrate(x, z => q * (L - z) ** 2 / 2 * (x - z))
+  const A = F(a, a), B = F(a, L), C = F(L, L)
+  for (const n of [A, B, C, 1 / k]) limit(157, 1000 * n, 5)
+  for (const n of [w(a), w(L)]) limit(157, 1000 * n, 6)
+  const tip = w(L) - B * w(a) / A
+  const compliance = C - B ** 2 / A
+  const T = tip / (compliance + 1 / k), R = (w(a) - B * T) / A
+  eq(w(a) - A * R - B * T, 0)
+  eq(w(L) - B * R - C * T, T / k)
+  for (const n of [R, T, q * L - R - T, q * L ** 2 / 2 - R * a - T * L, tip / compliance])
+    limit(157, n, 5)
+  limit(157, 1000 * T / k, 6)
+  const reverseT = Math.max(0, -tip / (compliance + 1 / k))
+  const reverseR = (-w(a) - B * reverseT) / A
+  eq(reverseT, 0)
+  limit(157, reverseR, 3)
+  limit(157, 1000 * (-w(L) - B * reverseR), 7)
+  requireCase(157, 'R = −38,250 кН')
+}
+
+{
+  const interpolate = (ratio) => {
+    const xi = Math.max(0, Math.min(1, ratio - 1))
+    return 0.7 + xi * (2 - xi) * (0.9 - 0.7)
+  }
+  eq(interpolate(0.8), 0.7)
+  eq(interpolate(2.3), 0.9)
+  limit(203, interpolate(1.064), 6)
+  for (const n of [979 + 20, 947]) limit(203, 640 / n, 3)
+  const root = Math.sqrt(240 / 206000)
+  limit(203, 1000 / 8 * root, 4)
+  limit(203, 1000 / 30 + 25, 2)
+  limit(203, 2 * 75 * root, 2)
+  // Две полосы, перенос с собственных осей по теореме Штейнера.
+  const I = b => 2 * (8 * b ** 3 / 12 + 8 * b * (4 + b / 2) ** 2)
+  const min = 3 * 1000 * 8 ** 3
+  for (const n of [I(60), min - I(60), I(75)]) limit(203, n)
+  eq(+(I(60) >= min / 2 && I(60) < min && I(75) >= min), 1)
+}
+
+// Срезы испытаний. Результаты экспериментов отделены от расчётных сценариев.
+{
+  group = '076 / шов'
+  const area = 500 * 200
+  limit(76, 100 * 3 * Math.PI * 12 ** 2 / 4 / area, 4)
+  for (const [series, stress] of [
+    ['1, 2', [1.08, 0.99]],
+    ['7–9', [2.10, 2.59, 2.04]],
+    ['21, 22', [0.71, 1.11]],
+  ]) {
+    const force = stress.reduce((sum, t) => sum + t * area / 1000, 0) / stress.length
+    const row = doc('existing-structures-retrofit/references/limits.md')
+      .split('\n').find(line => line.startsWith('| ' + series + ' |'))
+    assert(row, '076 / серия ' + series)
+    const cells = row.split('|')
+    assert.deepEqual(cells[3].trim().split(/, | и /).map(x => Number(x.replace(',', '.'))), stress)
+    printed(cells[5], force, 2)
+  }
+  limit(76, 2.04 * area / 1000)
+  limit(76, 2.59 * area / 1000)
+  const rho = 109.5 / (250 * 250), fc = 0.85 * 35 / 1.5
+  const dowel = 1.5 * 1.30 * rho * Math.sqrt(400 / 1.15 * fc)
+  const cap = 0.3 * 0.55 * Math.cbrt(30 / 35) * fc
+  const resistance = Math.min(dowel, cap)
+  limit(76, rho, 6)
+  limit(76, Math.max(0.12 * 3.2 / 400, 0.0005), 6)
+  for (const n of [dowel, cap, 0.20 / resistance, 0.30 / resistance]) limit(76, n, 5)
+  eq(+(0.20 < resistance && resistance < 0.30), 1)
+  requireCase(76, 'αk2 = 1,30')
+  requireCase(76, 'Второй вариант отклоните')
+
+  requireCase(80, 'в таблице 0,90 ‰')
+  const sigma = 210000 * 0.90 / 1000, N = sigma * 120 * 7 / 1000
+  limit(80, sigma)
+  limit(80, N, 2)
+  limit(80, N * 0.95 * 0.19, 3)
+  limit(80, 30 * 0.945, 3)
+  limit(80, N * 1000 / (120 * 908), 3)
+  limit(80, 13.7 - 6.2, 1)
+  for (const n of [13.7 / 6.2, 1.96 / 0.61, 1.20 / 0.90]) limit(80, n, 3)
+  for (const n of [293 / 80, 200 / 80]) limit(80, n, 4)
+  requireCase(80, 'при 200 кН наблюдались сдвиг и отслоение')
+  limit(80, 100 * (197.12 - 200) / 200, 2)
+}
+
 // Только числовые входы из двух наборов IDS. Точные десятичные сравнения без округления в Number.
 {
   group = 'IDS / 101'
@@ -1014,10 +1170,198 @@ function limit(i, n, digits = 0) {
     eq(+op(decimal(fail)), 0)
     eq(+op(decimal(pass)), 1)
   }
+  // Выпуск 1.0, Documentation/testcases/tolerance. Префиксы сохраняем без исправления.
+  let damaged = 0, readable = 0, matches = 0
+  for (const [op, fail, pass] of [
+    [(x) => x > 0n, '0.0000009', '\u0016\u00160.000001'],
+    [(x) => x >= 0n, '-0.0000011', '-0.000001'],
+    [(x) => x < 0n, '-0.0000009', '\u0016\u0016-0.000001'],
+    [(x) => x <= 0n, '0.0000011', '0.000001'],
+  ]) {
+    for (const [expect, raw] of [fail, pass].entries()) {
+      if (raw.startsWith('\u0016\u0016')) {
+        assert.throws(() => decimal(raw), assert.AssertionError)
+        damaged++
+        continue
+      }
+      readable++
+      if (+op(decimal(raw)) === expect) matches++
+    }
+  }
+  eq(damaged, 2)
+  eq(readable, 6)
+  eq(matches, 2)
+  requireCase(101, 'совпадают ' + matches + ' из ' + readable)
+  const distance = (v, x) => abs(decimal(x) - decimal(v)) * 1000000n - abs(decimal(v)) - scale
+  assert.equal(distance('-1.', '-1.'), -2n * scale)
+  assert.equal(distance('-1.', '-0.999998'), 0n)
+  assert(distance('-1.', '-0.9999979') > 0n)
+  // При v = −1 оба конца буквального интервала релиза совпадают.
+  const v = decimal('-1.')
+  assert.equal(v * 999999n - scale, v * 1000001n + scale)
+  // Записанные ответы файлового прогона. Это проверка протокола, не вызов IfcTester.
+  const [header, ...records] = readFileSync(new URL('../audit/ids-observed.tsv', import.meta.url), 'utf8')
+    .trimEnd().split(/\r?\n/)
+  assert.equal(header, 'set\tcase\toperator\treference\tinput\texpected\tifctester')
+  const seen = new Set(), counts = new Map(), probes = new Set()
+  const range = {
+    minExclusive: x => x > 0n, minInclusive: x => x >= 0n,
+    maxExclusive: x => x < 0n, maxInclusive: x => x <= 0n,
+  }
+  for (const line of records) {
+    const fields = line.split('\t')
+    assert.equal(fields.length, 7)
+    const [set, name, op, v, raw, expected, actual] = fields
+    const key = set + '/' + name
+    assert(!seen.has(key), key)
+    seen.add(key)
+    const local = set === 'local'
+    const bucket = set + (op === 'eq' ? '/eq' : '/range')
+    if (!counts.has(bucket)) counts.set(bucket, [0, 0, 0])
+    const c = counts.get(bucket)
+    if (!local) assert.match(name, /^(pass|fail)[_-].*\.ids$/)
+    assert.equal(expected, local ? '-' : name.slice(0, 4))
+    if (raw.startsWith('\\x16\\x16')) {
+      assert(set === 'release' && op.endsWith('Exclusive') && expected === 'pass')
+      assert.equal(actual, 'blocked', key)
+      c[2]++
+      continue
+    }
+    const a = decimal(v), b = decimal(raw)
+    if (op === 'eq') {
+      // Для 0.9.0 проверяем отдельно наблюдаемую относительную полосу и модель с модулем.
+      const relative = abs(b - a) * 1000000n <= abs(a)
+      assert.equal(actual, relative ? 'pass' : 'fail', '101 / ответ ' + key)
+      if (local) {
+        assert(['-1.', '0.', '1.'].includes(v))
+        const delta = (abs(a) + scale) / 1000000n
+        const d = abs(b - a)
+        const type = new Map([[0n, 'centre'], [delta / 2n, 'half'],
+          [delta - 10000000n, 'inside'], [delta, 'edge'], [delta + 10000000n, 'outside']])
+        assert(type.has(d) && name.endsWith('-' + type.get(d)), key)
+        probes.add(a + '/' + b)
+        c[actual === 'pass' ? 0 : 1]++
+        continue
+      }
+      assert.equal(distance(v, raw) === 0n, expected === 'pass', key)
+      assert(distance(v, raw) >= 0n, key)
+    } else {
+      assert.equal(a, 0n)
+      assert.equal(actual, range[op](b) ? 'pass' : 'fail', key)
+    }
+    c[actual === expected ? 0 : 1]++
+  }
+  assert.equal(probes.size, 27)
+  assert.deepEqual(Object.fromEntries(counts), {
+    'release/eq': [14, 14, 0], 'release/range': [2, 4, 2],
+    'devel/eq': [14, 14, 0], 'devel/range': [8, 0, 0], 'local/eq': [7, 20, 0],
+  })
+  requireCase(101, 'Для 70 сравнений совпали 38 ответов, разошлись 32')
+  requireCase(101, 'Валидатор принял 7 из 27')
+  eq(records.length, 99)
   const v1 = '-1000001.0000010000',
     v2 = '-1000001.00000100001'
   assert(decimal(v1) !== decimal(v2))
   eq(Number(v1), Number(v2), 0)
+}
+
+// Последние четыре строки исходной выборки. Проверяем выбор ветви и напечатанный ответ.
+{
+  const review = doc('timber-steel-design/references/review.md')
+  const joint = doc('existing-structures-retrofit/references/review.md')
+  const section = (src, title) => {
+    const part = src.split('### ' + title + '\n')[1]
+    assert(part, title)
+    return part.split('\n### ')[0]
+  }
+  const fire = section(review, 'Лиственная древесина без огнезащиты')
+  const plate = section(review, 'Наружный ряд торцевой пластины')
+  const seam = section(joint, 'Как выбрать строку для контактного шва')
+  group = 'Шов / 507'
+  assert(joint.includes('последняя колонка начинается с 35 МПа'), '507 / порог трения')
+  const patch = d => 25 * 1000 / (Math.PI * (d / 2) ** 2)
+  const category = d => patch(d) >= 3 ? 'very rough' : patch(d) >= 1.5 ? 'rough' : 'check surface'
+  for (const d of [100, 104]) printed(seam, patch(d), 3)
+  assert.equal(category(100), 'very rough')
+  assert.equal(category(104), 'rough')
+  assert.equal(category(146), 'check surface')
+  const fc = Math.min(30, 40)
+  const mu = (0.8 * (35 - fc) + 1 * (fc - 20)) / (35 - 20)
+  printed(joint.split('| 507 |')[1].split('\n')[0], mu, 5)
+  const capacity = (ca, friction) => Math.min(ca * 1.2 + friction * 0.30, 0.5 * 0.55 * 17)
+  const corrected = capacity(0.5, mu), wrong = capacity(0.5, 1)
+  for (const n of [corrected, wrong, capacity(0.4, 0.7), 0.89 / wrong, 0.89 / corrected])
+    printed(seam, n, 3)
+  eq(+(corrected < 0.89 && wrong > 0.89), 1)
+  const sampling = area => Math.max(5, Math.ceil(area / 100))
+  eq(sampling(360), 5)
+  eq(sampling(620), 7)
+
+  group = 'Обугливание / 1207–1208'
+  function rates(rho, beech = false) {
+    if (rho < 290) return null
+    if (beech) return [0.65, 0.80]
+    const fraction = Math.min(1, (rho - 290) / 160)
+    return [0.65 - 0.15 * fraction, 0.70 - 0.15 * fraction]
+  }
+  const minWidth = depth => depth < 13 ? 8.15 * depth : 80 + 2 * depth
+  assert.equal(rates(289), null)
+  assert.deepEqual(rates(600), rates(450))
+  eq(minWidth(10), 81.5)
+  eq(minWidth(13), 106)
+  const r1207 = review.split('| 1207 |')[1].split('\n')[0]
+  printed(r1207, minWidth(30 * rates(290)[0]))
+  printed(r1207, 30 * rates(290, true)[1], 1)
+  const threshold = minWidth(30 * rates(370)[0])
+  printed(fire, threshold, 1)
+  eq(+(110 < threshold && 120 >= threshold), 1)
+  printed(fire, 30 * 0.59, 2)
+  const sections = rows(fire, 'ρk, кг/м³ | β₀', 3)
+  assert.deepEqual(sections.map(row => +row[0]), [290, 370, 450])
+  for (const [rho, first, nominal, depth, dims, W] of sections) {
+    const [one, multi] = rates(+rho)
+    eq(first, one)
+    eq(nominal, multi)
+    const loss = 30 * multi + 7
+    eq(depth, loss)
+    const [width, height] = dims.split(' × ')
+    eq(width, 160 - 2 * loss)
+    eq(height, 240 - loss)
+    eq(W, width * height ** 2 / 6000, 0.005)
+  }
+
+  group = 'Торцевая пластина / 1613'
+  const m = 40, ex = 60, bp = 300, w = 160, e = (bp - w) / 2
+  const n = Math.min(ex, 1.25 * m)
+  const cp = Math.PI * m + Math.min(Math.PI * m, w, 2 * e)
+  const nc = Math.min(bp / 2, 4 * m + 1.25 * ex, 2 * m + 0.625 * ex + Math.min(e, w / 2))
+  const bolt = 0.9 * 800 * 245 / 1.25 / 1000
+  printed(plate, cp, 2)
+  printed(plate, nc)
+  printed(plate, bolt, 2)
+  printed(plate, Math.ceil(667 * 1000 * 1.25 / (2 * 800 * 0.9)))
+  const data = rows(plate, 't, мм | F₁', 3)
+  assert.deepEqual(data.map(row => +row[0]), [12, 20, 24])
+  for (const [i, [t, F1, F2, F3, mechanism]] of data.entries()) {
+    const moment = l => 275 * l * t ** 2 / 4000
+    const a = 4 * moment(Math.min(cp, nc)) / m
+    const b = (2 * moment(nc) + n * 2 * bolt) / (m + n)
+    const c = 2 * bolt
+    for (const [x, y] of [[F1, a], [F2, b], [F3, c]]) eq(x, y, 0.005)
+    const modes = [a, b, c]
+    const governing = modes.indexOf(Math.min(...modes))
+    eq(governing, i)
+    assert.equal(mechanism, ['Текучесть пластины', 'Изгиб пластины и растяжение болтов', 'Растяжение болтов'][governing])
+    if (governing === 1) {
+      // На половине тавра момент от внешней силы у болта уравновешен пластическим моментом и Q·n.
+      const Q = (b * m / 2 - moment(nc)) / n
+      eq(b / 2 + Q, bolt)
+      printed(plate, Q, 2)
+      printed(plate, 260 / b, 3)
+      printed(plate, 260 / c, 3)
+      eq(+(b < 260 && 260 < c), 1)
+    }
+  }
 }
 
 // Срез 78 строк. У каждой проверки свой ключ, числа из адресов ссылок не используются.

@@ -18,7 +18,30 @@ const acoustics = 'skills/building-acoustics/references/inputs.md'
 const link = '[Вне таблиц 237](text-review.md#глава-5)'
 const engineering = 'tests/engineering.mjs'
 const handoffs = 'skills/construction-skills-router/references/handoffs.md'
+const sun = 'skills/building-planning-spatial/references/ru.md'
+const fc = 'tests/freecad.mjs'
+const addon = 'addons/construction-freecad-bim/references/'
 const cases = [
+  [fc, addon+'parametric.md', '758,796', '800,000', 'FreeCAD / 758,796'],
+  [fc, addon+'verification.md', 'return "stale"', 'return "current"', 'FreeCAD / return "stale"'],
+  [fc, addon+'coordination.md', '1,195460', '1,195979', 'FreeCAD / 1,195460'],
+  [calc, 'skills/ifc-model-validation/references/limits.md', 'точное значение binary64 даёт 30 из 36', 'точное значение binary64 даёт 36 из 36', 'IDS 101 / точное значение binary64'],
+  [calc, 'skills/ifc-model-validation/references/limits.md', 'восстановить исходные цифры по одному binary64 нельзя', 'исходные цифры всегда восстанавливаются', 'IDS 101 / потеря цифр'],
+  [check, sun, '06:12-17:48, всего 696', '06:12-18:18, всего 726', 'Инсоляция: по 90 мин'],
+  [check, sun, 'В обоих расчётах сохраняйте центральную зону', 'При 90 мин выбирайте северную зону', 'Инсоляция: В обоих расчётах'],
+  [check, 'audit/standards.md', '150 да | 90 нет | Зависит', '150 да | 90 да | Зависит', 'Инсоляция: Два края дня'],
+  [check, sun, '05:52-18:08, всего 736', '05:52-18:08, всего 856', 'Инсоляция: 05:52-18:08'],
+  [check, sun, '130 − 10 = 120', '130 − 10 = 130', 'Инсоляция: 130 − 10 = 120'],
+  [check, sun, '60 + 90 = 150', '60 + 90 = 180', 'Инсоляция: 60 + 90 = 150'],
+  [check, 'audit/amendments.tsv', '№ 5\t01.01.2027', '№ 5\t01.01.2026', 'Проверьте дату будущего изменения'],
+  [check, 'skills/concrete-detailing/SKILL.md', 'только 01.03.2027', 'только 04.07.2026', 'Проверьте нормативное условие'],
+  [check, 'skills/geotechnics-foundations/references/ru.md', 'отношение 0,227', 'отношение 0,250', 'Проверьте нормативное условие'],
+  [check, 'skills/building-services-tga/SKILL.md', 'получается 4,17 м/с', 'получается 4,00 м/с', 'Проверьте нормативное условие'],
+  [check, 'skills/building-materials/SKILL.md', 'ГОСТ 31108-2020', 'ГОСТ 31108-2016', 'ГОСТ 31108-2016'],
+  [engineering, 'skills/construction-skills-router/references/house-02.md',
+    '| 13500 | 139050 |', '| 13500 | 139051 |', 'Получено 139051'],
+  [engineering, 'skills/construction-skills-router/references/house-02.md',
+    '| ОК1 | 8 | 1,90 |', '| ОК1 | 8 | 1,80 |', 'Получено 1.8'],
   [
     engineering,
     handoffs,
@@ -113,6 +136,10 @@ const cases = [
   [calc, 'skills/concrete-detailing/references/review.md', '52,50 мм²', '50,00 мм²', '52,50'],
   [calc, 'skills/timber-steel-design/references/review.md', '3,794 кН', '37,94 кН', '3,794'],
   [calc, 'skills/timber-steel-design/references/review.md', '342,86', '667,00', '342,86'],
+  [calc, 'skills/existing-structures-retrofit/references/review.md', 'начинается с 35 МПа', 'начинается с 30 МПа', '507 / порог трения'],
+  [calc, 'skills/timber-steel-design/references/review.md', 'условная глубина 24,0 мм', 'условная глубина 21,0 мм', 'нет 24,0'],
+  [calc, 'skills/timber-steel-design/references/review.md', '108,5 × 214,25', '108,5 × 221,25', '221.25 и 214.25'],
+  [calc, 'skills/timber-steel-design/references/review.md', '412,50 | 248,47', '412,50 | 282,24', '282.24 и 248.46'],
   [calc, 'skills/timber-steel-design/references/review.md', '150380 МПа', '15038 МПа', '150380'],
   [limits, 'audit/scope-13.tsv', 'section\trows', 'section\tline', 'Изменён срез из 13 ограничений'],
   [calc, 'skills/fire-protection-building/references/limits.md', '5,970 МДж', '5,964 МДж', '5,970'],
@@ -120,6 +147,15 @@ const cases = [
   [calc, 'skills/structural-analysis/references/limits.md', '151,21 кН·м', '111,04 кН·м', '151,21'],
   [calc, 'skills/seismic-design/references/limits.md', '29,49 кН/м', '54,49 кН/м', '29,49'],
   [calc, 'skills/timber-steel-design/references/limits.md', '0,3043', '0,064', '0,3043'],
+  [calc, 'skills/existing-structures-retrofit/references/limits.md', 'начинается с fck = 35 МПа', 'начинается с fck = 30 МПа', '076 / μ'],
+  [calc, 'skills/existing-structures-retrofit/references/limits.md', '4,80006 МПа', '0,80000 МПа', '4,80006'],
+  [calc, 'skills/ifc-model-validation/references/limits.md', 'совпадают 2 из 6', 'совпадают 6 из 6', '101 / совпадают'],
+  [calc, 'skills/structural-analysis/references/limits.md', 'R = −38,250 кН', 'R = 38,250 кН', '157 / нет -38,250'],
+  [calc, 'skills/timber-steel-design/references/limits.md', '2629200 мм⁴', '1397760 мм⁴', '2629200'],
+  [calc, 'skills/existing-structures-retrofit/references/limits.md', 'αk2 = 1,30', 'αk2 = 0,90', '076 / αk2'],
+  [calc, 'skills/existing-structures-retrofit/references/limits.md', 'в таблице 0,90 ‰', 'в таблице 0,90 %', '080 / в таблице'],
+  [calc, 'skills/existing-structures-retrofit/references/limits.md', 'при 200 кН наблюдались', 'при 197,12 кН наблюдались', '080 / при 200'],
+  [calc, 'audit/ids-observed.tsv', 'probe-21-inside\teq\t1.\t0.99999800001\t-\tfail', 'probe-21-inside\teq\t1.\t0.99999800001\t-\tpass', '101 / ответ local/probe-21-inside'],
   [limits, 'audit/scope-208.tsv', 'section\trows', 'section\tline', 'Изменён срез ограничений'],
   [
     limits,
@@ -226,6 +262,7 @@ function run(script) {
 try {
   for (const name of [
     'skills',
+    'addons',
     'archive',
     'audit',
     'tests',
@@ -237,7 +274,7 @@ try {
   ]) {
     cpSync(join(root, name), join(copy, name), { recursive: true })
   }
-  for (const script of [check, calc, review, textReview, limits, inputs, engineering]) {
+  for (const script of [check, fc, calc, review, textReview, limits, inputs, engineering]) {
     const clean = run(script)
     assert.equal(clean.status, 0, clean.stderr)
     assert(clean.stdout || clean.stderr, 'Проверка не выполнилась: ' + script)

@@ -415,6 +415,23 @@ function supports(q1, q2) {
   }
   const base = compact(1.5),
     revised = compact(1.8)
+  // Сверяем строки с заданием, даже если взаимные ошибки не изменили итог.
+  for (const [i, [mark, count, width, height]] of [
+    ['ОК1', 8, 1.5, 1.4], ['ДН1', 2, 1, 2.1], ['ДВ1', 2, 0.9, 2.1],
+  ].entries()) {
+    const [name, qty, length, area, volume] = openings[i]
+    assert.equal(name, mark)
+    close(number(qty), count)
+    close(number(length), width + 0.4)
+    close(number(area), count * width * height)
+    close(number(volume), count * (width + 0.4) * 0.2 * 0.3)
+    assert.equal(packages[i + 4][0], mark)
+    close(number(packages[i + 4][2]), count)
+  }
+  for (const [, , qty, rate, amount] of packages)
+    close(number(amount), number(qty) * number(rate))
+  close(number(packages[2][2]), 12)
+  close(number(packages[3][2]), 8.3 * 12.3)
   close(base.holes, number(openings[3][3]))
   close(base.lintels, number(openings[3][4]))
   close(base.strips, number(packages[0][2]))

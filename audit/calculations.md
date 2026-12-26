@@ -49,7 +49,7 @@
 | [320-325](../archive/building-planning-spatial.txt#L320-L325) | [Фронт участка](../skills/building-planning-spatial/references/ru.md#поворот-дома-на-участке) | - | Проверить полосу размещения с учётом свесов и поворота. Типовую ширину иностранного участка исключить. |
 | [365-372](../archive/building-planning-spatial.txt#L365-L372) | [Показатели](../skills/building-planning-spatial/references/ru.md#посадка-на-участке-с-однополосным-проездом) | - | Баланс площади проверить суммой непересекающихся покрытий. Местные ограничения считать отдельно. |
 | [862-871](../archive/building-planning-spatial.txt#L862-L871) | [Лестница](../skills/building-planning-spatial/references/ru.md#связь-двора-и-помещений) | - | Проверить на плане, затем на разрезе. Окончательный подбор по этажам передать разделу лестниц. |
-| [940-946](../archive/building-planning-spatial.txt#L940-L946) | [Солнце](../skills/building-planning-spatial/references/ru.md#естественная-освещённость-и-инсоляция) | 940 | Заменить широты городов фактической широтой. Нормативную траекторию по ГОСТ Р 57795-2026 ещё не подтвердили. |
+| [940-946](../archive/building-planning-spatial.txt#L940-L946) | [Солнце](../skills/building-planning-spatial/references/ru.md#естественная-освещённость-и-инсоляция) | 940 | Заменить широты городов фактической широтой. Выбрать график по пп. 5.2-5.4 ГОСТ Р 57795-2026. Сверить отсечки и тени. |
 | [1313-1317](../archive/building-planning-spatial.txt#L1313-L1317) | [Эффективность](../skills/building-planning-spatial/references/ru.md#баланс-территории) | - | Сравнивать площадь проходов и полезную площадь на одной базе. Зарубежные диапазоны не являются критерием. |
 
 ## building-renovation-refurbishment

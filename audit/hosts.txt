@@ -15,6 +15,8 @@ matest.ru
 meganorm.ru
 nav.tn.ru
 ntm.ru
+onlinelibrary.wiley.com
+orbi.uliege.be
 pmc.ncbi.nlm.nih.gov
 protect.gost.ru
 rags.ru
@@ -30,12 +32,16 @@ tiflocentre.ru
 truda.pro
 uvedns.gostinfo.ru
 www.consultant.ru
+www.dafstb.de
+www.dibt.de
 www.elec.ru
+www.eota.eu
 www.facade.ru
 www.frcds.ru
 www.is-argebau.de
 www.kontur-extern.ru
 www.leichtbeton.de
+www.mdpi.com
 www.mos.ru
 www.phd.eng.br
 www.teo.ru

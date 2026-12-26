@@ -11,10 +11,10 @@
 | Решение | Строк | Записей | Значение |
 |---|---:|---:|---|
 | Сверено | 351 | 197 | Проверены смысл, единицы или указанная арифметика. Это не заключение о проекте. |
-| Уточнение | 587 | 293 | Уточнена процедура, исправлена ошибка или разделены неоднозначные величины. |
-| Замена | 889 | 376 | Вместо неподходящего правила, программы или иностранной нормы указан способ проверки в РФ. |
+| Уточнение | 597 | 296 | Уточнена процедура, исправлена ошибка или разделены неоднозначные величины. |
+| Замена | 893 | 377 | Вместо неподходящего правила, программы или иностранной нормы указан способ проверки в РФ. |
 | Данные объекта | 515 | 267 | Нужны сведения об объекте, изделии, соглашении об обмене или режиме работы. |
-| Ограничение | 16 | 5 | Данных недостаточно для подтверждения метода, значения или области применения. |
+| Ограничение | 2 | 1 | Данных недостаточно для подтверждения метода, значения или области применения. |
 | Итого | 2358 | 1138 | Каждая строка учтена один раз |
 
 После сверки поиск по буквальному написанию в основных разделах выделяет 2358 строк этой выборки. Он не распознаёт перевод обозначений, новые разборы и исключение иностранного коэффициента. Это не счётчик неисправленных ошибок. В исходный отбор не вошли строки без сигнала. Полная равноценность всех 42597 строк и всех редакций нормативов не доказана.
@@ -53,7 +53,7 @@
 | [Как выбрать раздел проекта](../skills/construction-skills-router/references/text-review.md) | 0 | 0 | 1 | 0 | 0 | 1 | 1 |
 | [Смета и сравнение предложений](../skills/cost-management-ru/references/text-review.md) | 3 | 0 | 8 | 1 | 0 | 12 | 6 |
 | [Электроснабжение дома](../skills/electrical-installations/references/text-review.md) | 11 | 37 | 29 | 26 | 0 | 103 | 56 |
-| [Обследование и усиление](../skills/existing-structures-retrofit/references/text-review.md) | 9 | 18 | 41 | 29 | 7 | 104 | 40 |
+| [Обследование и усиление](../skills/existing-structures-retrofit/references/text-review.md) | 9 | 25 | 41 | 29 | 0 | 104 | 40 |
 | [Пожарная безопасность](../skills/fire-protection-building/references/text-review.md) | 7 | 18 | 64 | 22 | 0 | 111 | 44 |
 | [Основания и фундаменты](../skills/geotechnics-foundations/references/text-review.md) | 14 | 32 | 28 | 11 | 0 | 85 | 50 |
 | [Подготовка обменной модели IFC](../skills/ifc-bim-authoring/references/text-review.md) | 12 | 21 | 15 | 11 | 0 | 59 | 27 |
@@ -64,12 +64,12 @@
 | [Сейсмостойкость](../skills/seismic-design/references/text-review.md) | 12 | 26 | 40 | 10 | 0 | 88 | 43 |
 | [Выбор простого проектного решения](../skills/simple-first-building/references/text-review.md) | 0 | 0 | 1 | 1 | 0 | 2 | 2 |
 | [Лестницы и вертикальные связи](../skills/stairs-vertical-circulation/references/text-review.md) | 8 | 5 | 7 | 7 | 0 | 27 | 14 |
-| [Нагрузки и расчёт конструкций](../skills/structural-analysis/references/text-review.md) | 58 | 108 | 153 | 63 | 3 | 385 | 175 |
+| [Нагрузки и расчёт конструкций](../skills/structural-analysis/references/text-review.md) | 58 | 111 | 153 | 63 | 0 | 385 | 175 |
 | [Несущая схема дома](../skills/structural-systems/references/text-review.md) | 7 | 19 | 34 | 15 | 0 | 75 | 42 |
 | [Ресурсы и жизненный цикл](../skills/sustainable-construction/references/text-review.md) | 3 | 4 | 8 | 15 | 0 | 30 | 16 |
 | [Ремонт деревянных конструкций](../skills/timber-building-renovation/references/text-review.md) | 8 | 0 | 7 | 4 | 0 | 19 | 10 |
-| [Деревянные и стальные конструкции](../skills/timber-steel-design/references/text-review.md) | 42 | 50 | 119 | 67 | 4 | 282 | 116 |
-| Итого | 351 | 587 | 889 | 515 | 16 | 2358 | 1138 |
+| [Деревянные и стальные конструкции](../skills/timber-steel-design/references/text-review.md) | 42 | 50 | 123 | 67 | 0 | 282 | 116 |
+| Итого | 351 | 597 | 893 | 515 | 2 | 2358 | 1138 |
 
 ## Ограничения по строкам
 
@@ -77,8 +77,4 @@
 
 | Раздел | Оригинал | Что не подтверждено и что проверить |
 |---|---|---|
-| [existing-structures-retrofit](../skills/existing-structures-retrofit/references/text-review.md#глава-8) | [498, 500, 502, 504, 514](../archive/existing-structures-retrofit.txt#L498-L514) | Найдены способы связи и метод испытания после старения. Перевод результата образца в расчётное сопротивление конкретного шва остаётся неподтверждённым. См. [проверку 076](../skills/existing-structures-retrofit/references/limits.md#проверка-076). |
-| [existing-structures-retrofit](../skills/existing-structures-retrofit/references/text-review.md#глава-8) | [620, 651](../archive/existing-structures-retrofit.txt#L620-L651) | Для композита установлена проверка анкеровки. Для приклеенной стальной полосы нет подтверждённого перехода от испытания клея к долговременной прочности узла. См. [проверку 080](../skills/existing-structures-retrofit/references/limits.md#проверка-080). |
-| [ifc-model-validation](../skills/ifc-model-validation/references/text-review.md#глава-7) | [419, 422](../archive/ifc-model-validation.txt#L419-L422) | Проверены числовые пары выпуска 1.0 и рабочей ветки. Строгие границы в документации расходятся с ожидаемыми результатами на границе. См. [проверку 101](../skills/ifc-model-validation/references/limits.md#проверка-101). |
-| [structural-analysis](../skills/structural-analysis/references/text-review.md#глава-17) | [1311, 1312, 1313](../archive/structural-analysis.txt#L1311-L1313) | Доказано, что округление напечатанных величин не объясняет первую невязку. Для воспроизведения сил нужны схема и исходные коэффициенты совместности. См. [проверку 157](../skills/structural-analysis/references/limits.md#проверка-157). |
-| [timber-steel-design](../skills/timber-steel-design/references/text-review.md#глава-11) | [1560, 1561, 1562, 1563](../archive/timber-steel-design.txt#L1560-L1563) | Найдены формула взаимодействия и момент, объясняющий 0,749. Для подтверждения 0,064 не хватает критических напряжений исходного отсека. См. [проверку 203](../skills/timber-steel-design/references/limits.md#проверка-203). |
+| [ifc-model-validation](../skills/ifc-model-validation/references/text-review.md#глава-7) | [419, 422](../archive/ifc-model-validation.txt#L419-L422) | Прогон 72 пар и 27 дополнительных проб выявил расхождения и внутри допуска. Исправлен способ чтения XML. Общая для всех валидаторов трактовка границ не подтверждена. См. [проверку 101](../skills/ifc-model-validation/references/limits.md#проверка-101). |
