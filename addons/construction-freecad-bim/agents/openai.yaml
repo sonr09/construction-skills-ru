@@ -1,0 +1,9 @@
+interface:
+  display_name: "Проектирование в FreeCAD через MCP"
+  short_description: "Редактирование BIM и проверка связей в FreeCAD"
+  default_prompt: "Примени $construction-freecad-bim для проверки связей стен, проёмов и перемычек в открытой модели FreeCAD."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "freecad"
+      description: "Доступ к документам и расчётам в FreeCAD"
