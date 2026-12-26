@@ -1,0 +1,42 @@
+--- a/ifcquery/plot.py
++++ b/ifcquery/plot.py
+@@ -221,7 +221,9 @@
+         files=[model],
+         iterators=iterators,
+-        merge_projection=merge_projection,
++        merge_projection=False,  # Local IFC MCP 0.9.0.post1: avoid SWIG ray instance error
+     )
+
++    if isinstance(svg_bytes, str):
++        svg_bytes = svg_bytes.encode('utf-8')
+     register_namespace("", "http://www.w3.org/2000/svg")
+
+--- a/ifcquery/clash.py
++++ b/ifcquery/clash.py
+@@ -83,10 +83,10 @@
+
+ def _format_clash(
+-    clash_result, geom_tree: ifcopenshell.ifcopenshell_wrapper.tree, model: ifcopenshell.file
++    clash_result, geom_tree: ifcopenshell.ifcopenshell_wrapper.tree, model: ifcopenshell.file, subject_id: int
+ ) -> dict[str, Any]:
+     """Format a single clash result to dict."""
+     # clash result .a/.b are C++ wrapper entity_instances without .Name;
+     # look up the Python entity from the model by id for proper serialization
+-    other = model.by_id(clash_result.b.id())
++    other = model.by_id(clash_result.a.id() if clash_result.b.id() == subject_id else clash_result.b.id())
+     return {
+         "element": _ref(other),
+@@ -153,5 +153,5 @@
+         [element], list(scope_elements), tolerance=tolerance, check_all=True
+     )
+-    intersection_results = [_format_clash(c, geom_tree, model) for c in intersection_clashes]
++    intersection_results = [_format_clash(c, geom_tree, model, element.id()) for c in intersection_clashes]
+     checks: dict[str, Any] = {
+         "intersection": {
+@@ -169,5 +169,5 @@
+             [element], list(scope_elements), clearance=clearance, check_all=True
+         )
+-        clearance_results = [_format_clash(c, geom_tree, model) for c in clearance_clashes]
++        clearance_results = [_format_clash(c, geom_tree, model, element.id()) for c in clearance_clashes]
+         checks["clearance"] = {
+             "pass": len(clearance_results) == 0,

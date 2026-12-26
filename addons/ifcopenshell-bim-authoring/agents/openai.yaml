@@ -1,0 +1,9 @@
+interface:
+  display_name: "Моделирование IFC через IfcOpenShell"
+  short_description: "Создание IFC, сборка разделов, геопривязка и сети через MCP"
+  default_prompt: "Примени $ifcopenshell-bim-authoring для сборки АР и ВК в новый IFC4. Проверь геопривязку, связи портов и количества после повторного чтения."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ifc"
+      description: "Локальный IfcOpenShell MCP для чтения и редактирования IFC"
